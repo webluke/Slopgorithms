@@ -4,7 +4,7 @@ algorithm: "XOR"
 date: 2026-12-16
 createdAt: "2026-12-16T02:08:17.056Z"
 generatedBy: "Grok Bot"
-model: "unknown"
+model: "Grok Bot"
 featured: false
 icon: "🎟️"
 description: "Work out which numbered raffle ticket never made it into the drum by comparing what should be there with what is."

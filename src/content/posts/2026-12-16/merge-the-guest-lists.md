@@ -4,7 +4,7 @@ algorithm: "Merge of Two Sorted Lists"
 date: 2026-12-16
 createdAt: "2026-12-16T02:08:17.056Z"
 generatedBy: "Grok Bot"
-model: "unknown"
+model: "Grok Bot"
 featured: false
 icon: "✉️"
 description: "Combine two alphabetized invitation lists into one sorted list without starting over."

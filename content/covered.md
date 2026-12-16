@@ -16,11 +16,11 @@ The first five creation times come from the original files. The model ID is from
 | 2026-12-15 | Find the First Hard Level | Binary Search | Half-interval search, Bisection search | bonus | game-difficulty-threshold | 2026-12-16T00:44:29.721Z | OpenAI Codex | gpt-6.3-astra |
 | 2026-12-15 | The Shortest Route Home | Dijkstra’s Algorithm | Dijkstra's shortest path, Dijkstra | feature | fastest-commute | 2026-12-16T00:43:04.292Z | OpenAI Codex | gpt-6.3-astra |
 | 2026-12-15 | Undo the Last Stroke | Stack | LIFO stack | bonus | drawing-undo | 2026-12-16T00:44:29.732Z | OpenAI Codex | gpt-6.3-astra |
-| 2026-12-16 | Escape the Haunted Maze | Breadth-First Search | BFS | feature | haunted-maze-escape | 2026-12-16T02:23:29.000Z | Grok Bot | unknown |
-| 2026-12-16 | Check the Tool Bin Code | Palindrome Check | | bonus | garage-bin-labels | 2026-12-16T02:08:17.056Z | Grok Bot | unknown |
-| 2026-12-16 | Find the Missing Ticket | XOR | Exclusive or, Bitwise XOR | bonus | raffle-missing-ticket | 2026-12-16T02:08:17.056Z | Grok Bot | unknown |
-| 2026-12-16 | Merge the Guest Lists | Merge of Two Sorted Lists | Merge two sorted arrays | bonus | invitation-list-merge | 2026-12-16T02:08:17.056Z | Grok Bot | unknown |
-| 2026-12-16 | Share the Leftovers Evenly | Euclidean Algorithm | Greatest common divisor, GCD | bonus | leftover-treat-bags | 2026-12-16T02:08:17.056Z | Grok Bot | unknown |
+| 2026-12-16 | Escape the Haunted Maze | Breadth-First Search | BFS | feature | haunted-maze-escape | 2026-12-16T02:23:29.000Z | Grok Bot | Grok Bot |
+| 2026-12-16 | Check the Tool Bin Code | Palindrome Check | | bonus | garage-bin-labels | 2026-12-16T02:08:17.056Z | Grok Bot | Grok Bot |
+| 2026-12-16 | Find the Missing Ticket | XOR | Exclusive or, Bitwise XOR | bonus | raffle-missing-ticket | 2026-12-16T02:08:17.056Z | Grok Bot | Grok Bot |
+| 2026-12-16 | Merge the Guest Lists | Merge of Two Sorted Lists | Merge two sorted arrays | bonus | invitation-list-merge | 2026-12-16T02:08:17.056Z | Grok Bot | Grok Bot |
+| 2026-12-16 | Share the Leftovers Evenly | Euclidean Algorithm | Greatest common divisor, GCD | bonus | leftover-treat-bags | 2026-12-16T02:08:17.056Z | Grok Bot | Grok Bot |
 
 ## Previously covered elsewhere
 

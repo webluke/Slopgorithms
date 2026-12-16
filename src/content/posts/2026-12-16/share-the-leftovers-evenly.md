@@ -4,7 +4,7 @@ algorithm: "Euclidean Algorithm"
 date: 2026-12-16
 createdAt: "2026-12-16T02:08:17.056Z"
 generatedBy: "Grok Bot"
-model: "unknown"
+model: "Grok Bot"
 featured: false
 icon: "🍪"
 description: "Split two batches of treats into the largest equal gift bags with nothing left over."

@@ -4,7 +4,7 @@ algorithm: "Breadth-First Search"
 date: 2026-12-16
 createdAt: "2026-12-16T02:23:29.000Z"
 generatedBy: "Grok Bot"
-model: "unknown"
+model: "Grok Bot"
 featured: true
 dailyTitle: "The Game Night Gazette"
 image: "/images/2026-12-16-escape-the-haunted-maze.png"
