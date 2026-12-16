@@ -24,6 +24,22 @@ const about = Astro.url.pathname.startsWith("/about");
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {import.meta.env.PROD && (
+      <script is:inline>
+        if (location.hostname === "slopgorithms.com" || location.hostname === "www.slopgorithms.com") {
+          const measurementId = "G-EG4ZMPSHPY";
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("config", measurementId);
+
+          const tag = document.createElement("script");
+          tag.async = true;
+          tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+          document.head.appendChild(tag);
+        }
+      </script>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#090c11" />
     <title>{full}</title>
