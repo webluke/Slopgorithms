@@ -2,6 +2,9 @@
 title: "Catch the Repeat Track"
 algorithm: "Hash Set"
 date: 2026-12-15
+createdAt: "2026-12-16T00:44:29.689Z"
+generatedBy: "OpenAI Codex"
+model: "gpt-6.3-astra"
 featured: false
 icon: "🎧"
 description: "Spot the first song that plays twice in a shuffled playlist."

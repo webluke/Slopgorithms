@@ -33,6 +33,7 @@ export async function getStaticPaths() {
 const { post, back, daily, related } = Astro.props;
 const { Content } = await render(post);
 const { data } = post;
+const created = data.createdAt.replace("T", " ").replace(/Z$/, " UTC");
 ---
 
 <Base {...data}>
@@ -86,9 +87,23 @@ const { data } = post;
       );
     })}
   </nav>
+  <p class="credit">
+    <a href="/about/#ai">AI-generated</a> by {data.generatedBy} · {data.model === "unknown" ? "Model unavailable" : data.model} · <time datetime={data.createdAt}>{created}</time>
+  </p>
 </Base>
 
 <style>
+  .credit {
+    max-width: 790px;
+    margin: 20px auto 0;
+    font: 12px/1.7 var(--mono);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .credit a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .reading-list {
     max-width: 790px;
     margin: 0 auto;

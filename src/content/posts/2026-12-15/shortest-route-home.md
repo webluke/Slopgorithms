@@ -2,6 +2,9 @@
 title: "The Shortest Route Home"
 algorithm: "Dijkstra’s Algorithm"
 date: 2026-12-15
+createdAt: "2026-12-16T00:43:04.292Z"
+generatedBy: "OpenAI Codex"
+model: "gpt-6.3-astra"
 featured: true
 dailyTitle: "The Rush Hour Edition"
 image: /images/2026-12-15-shortest-route-home.png

@@ -1,7 +1,7 @@
 import { readFile, readdir, stat } from "node:fs/promises";
 import { parse } from "yaml";
 import sharp from "sharp";
-import { readCoverage } from "./coverage.mjs";
+import { readCoverage, readImages } from "./coverage.mjs";
 
 const folder = "src/content/posts";
 const ledger = "content/covered.md";
@@ -17,6 +17,7 @@ const headings = [
 
 async function main() {
   const { matchPost } = readCoverage(await readFile(ledger, "utf8"));
+  const matchImage = readImages(await readFile("content/images.md", "utf8"));
   const days = new Map();
   const files = new Set();
 
@@ -52,6 +53,7 @@ async function main() {
       check(post.image === image && post.dailyTitle?.trim() && !("icon" in post),
         `${file}: expected dailyTitle and image ${image}, no icon`);
       const path = "public" + image;
+      matchImage(date, image);
       const info = await sharp(path).metadata();
       check(info.format === "png" && info.width === 1440 && info.height === 600,
         `${image}: expected a 1440 × 600 PNG`);

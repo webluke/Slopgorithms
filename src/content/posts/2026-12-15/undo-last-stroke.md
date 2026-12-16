@@ -2,6 +2,9 @@
 title: "Undo the Last Stroke"
 algorithm: "Stack"
 date: 2026-12-15
+createdAt: "2026-12-16T00:44:29.732Z"
+generatedBy: "OpenAI Codex"
+model: "gpt-6.3-astra"
 featured: false
 icon: "🎨"
 description: "Replay a drawing session and recover the last visible brushstroke."

@@ -2,6 +2,9 @@
 title: "Find the First Hard Level"
 algorithm: "Binary Search"
 date: 2026-12-15
+createdAt: "2026-12-16T00:44:29.721Z"
+generatedBy: "OpenAI Codex"
+model: "gpt-6.3-astra"
 featured: false
 icon: "🎮"
 description: "Locate the first level above your skill rating in a sorted campaign."

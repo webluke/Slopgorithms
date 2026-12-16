@@ -10,11 +10,17 @@ Generate the next day’s Slopgorithms posts and push the completed batch to Git
 - Use that target date for duplicate checks, weekday references, all five frontmatter dates, the image filename and path, coverage rows and commit message. Replace YYYY-MM-DD with the target date and SLUG with the actual slug.
 - The site uses the UTC date at build time. Push the complete batch as soon as it is ready. The hosting workflow includes it in that deployment without waiting for Mountain midnight.
 
+## Creation credits
+
+- Record the actual UTC time when each post is first written, using the system clock and ISO 8601 with seconds, for example `2026-12-16T04:36:21.458Z`. Quote it in YAML. Preserve this timestamp on edits and retries. It may differ from the scheduled publication date.
+- Set `generatedBy` to the tool or bot that wrote the post. For `model`, copy the exact model identifier supplied by the runtime or API response, including its version if exposed. If only a family or alias is available, use it as given. If unavailable, use `unknown`. Never guess a version or copy example credits. Keep credentials and private run IDs out of these public files.
+- Record the image tool and model independently from the writing model. Use the time the final image was generated. Use `unknown` for an unavailable identifier and `N/A` only for a non-model renderer such as a drawing script.
+
 ## 1. Check what’s already here
 
 - Start from an up-to-date checkout of `origin/master`. Check `git status -sb` and fast-forward with `git pull --ff-only origin master` on `master`. Leave unrelated changes alone. Do not push unrelated local commits.
 - Read Markdown frontmatter across all dated folders in `src/content/posts/` and the history in `content/covered.md`. Read Published and Previously covered elsewhere, including dates, types, aliases and scenarios. If the file is missing, restore it from Git history so external topics are preserved.
-- Count posts whose frontmatter date matches the target date. If the day is complete and recorded on GitHub, stop without another commit. If only the push is pending, verify the existing commit and retry the push. If it’s partial, preserve existing work and fill only the missing slots. If files are already present but unrecorded, finish the coverage table. Never overwrite an existing post or image.
+- Count posts whose frontmatter date matches the target date. If all five posts, the PNG and both credit histories are complete on GitHub, stop without another commit. If only the push is pending, verify the existing commit and retry the push. If it’s partial, preserve existing work and fill only the missing slots. If files are already present but unrecorded, finish both credit histories. Never overwrite an existing post or image.
 - Prefer algorithms that are new to the archive. Always choose five different algorithms and fresh titles. Never reuse a title or pair the same algorithm with the same real-world problem, even after a long break.
 - Combine each algorithm’s history across both tables and all aliases. Count UTC calendar days since the last appearance. Wait **90 days after a bonus or unknown entry** and **180 days after a feature**. The previous entry determines the wait. The exact 90th or 180th day is eligible. Check future rows too so the new post doesn't invalidate a scheduled one.
 - Revisit a topic only when a different application teaches something worthwhile. After a commute story, try using Dijkstra’s algorithm to route packages through a warehouse. Explore a new representation, optimization or tradeoff. Changing character names or swapping one food for another doesn't count.
@@ -41,6 +47,9 @@ Keep the tone fun and lighthearted. Write like a developer explaining something 
 title: "Story title"
 algorithm: "Standard algorithm name"
 date: YYYY-MM-DD
+createdAt: "YYYY-MM-DDTHH:mm:ss.sssZ"
+generatedBy: "ACTUAL_GENERATOR"
+model: "REPORTED_MODEL_ID"
 featured: true
 image: "/images/YYYY-MM-DD-SLUG.png"
 description: "One sentence about the problem and payoff."
@@ -78,20 +87,28 @@ Check recent feature images and vary the setting, subject, camera angle and comp
 
 ## 4. Record the day and push
 
-Append new rows to **Published** in `content/covered.md`, above **Previously covered elsewhere**. Keep all historical entries and skip existing rows. Copy the exact date, title and algorithm from frontmatter. Use `feature` for `featured: true` and `bonus` for `featured: false`. Type and Scenario belong only in the table.
+Append new rows to **Published** in `content/covered.md`, above **Previously covered elsewhere**. Keep all historical entries and skip existing rows. Copy the exact date, title, algorithm, createdAt, generatedBy and model from frontmatter. Use `feature` for `featured: true` and `bonus` for `featured: false`. Type and Scenario belong only in the table.
 
 ```md
-| Date | Title | Algorithm | Aliases | Type | Scenario |
-| --- | --- | --- | --- | --- | --- |
-| YYYY-MM-DD | Story title | Standard algorithm name | Other name, Another name | feature | warehouse-routing |
-| YYYY-MM-DD | Another story | Another algorithm | | bonus | school-bus-capacity |
+| Date | Title | Algorithm | Aliases | Type | Scenario | Created UTC | Generator | Model |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| YYYY-MM-DD | Story title | Standard algorithm name | Other name, Another name | feature | warehouse-routing | POST_TIMESTAMP | GENERATOR | MODEL |
+| YYYY-MM-DD | Another story | Another algorithm | | bonus | school-bus-capacity | POST_TIMESTAMP | GENERATOR | MODEL |
 ```
 
 - Use a short lowercase hyphenated scenario label for the actual problem. Check prior labels and stories. Never rename a repeated scenario to bypass validation.
 - List equivalent names separated by commas. Leave the cell empty if there are none. Reuse the established algorithm name where possible. The build connects aliases across the entire history, so avoid listing distinct techniques as aliases. Avoid vertical bars in all cells.
 - Leave the external history intact. The site automatically links published examples of the same algorithm.
 
-Review the five posts and the image. Stage only the day’s five Markdown files, its PNG and `content/covered.md` by exact path. Review `git diff --cached --stat` and `git diff --cached --check`. Keep unrelated changes out of the commit. If the day is incomplete, report what is missing and stop before committing.
+Append one row to `content/images.md` for the feature. Use the publication date and exact image path from the post. Replace every placeholder with the actual credit. Preserve previous days and skip duplicate rows.
+
+```md
+| Date | Image | Created UTC | Generator | Model |
+| --- | --- | --- | --- | --- |
+| YYYY-MM-DD | /images/YYYY-MM-DD-SLUG.png | IMAGE_TIMESTAMP | IMAGE_TOOL | IMAGE_MODEL |
+```
+
+Review the five posts and the image. Stage only the day’s five Markdown files, its PNG, `content/covered.md` and `content/images.md` by exact path. Review `git diff --cached --stat` and `git diff --cached --check`. Keep unrelated changes out of the commit. If the day is incomplete, report what is missing and stop before committing.
 
 Commit with the exact message `Add algorithms for YYYY-MM-DD` using the target date. Run `git push origin master`. If the push is rejected, report the error and preserve the commit. Never force-push.
 

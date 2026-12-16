@@ -1,18 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readCoverage } from "./coverage.mjs";
+import { readCoverage, readImages } from "./coverage.mjs";
 
-const header = `| Date | Title | Algorithm | Aliases | Type | Scenario |
-| --- | --- | --- | --- | --- | --- |`;
+const header = `| Date | Title | Algorithm | Aliases | Type | Scenario | Created UTC | Generator | Model |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |`;
+const attribution = {createdAt: "2026-12-16T01:23:45Z", generatedBy: "Example bot", model: "unknown"};
 const first = "| 2026-12-15 | First | Binary Search | Half-interval search, Bisection search | bonus | games |";
 const external = "| 2026-12-15 | | Topological Sort | Kahn's algorithm | unknown | pasta |";
 function coverage(rows, elsewhere = external) {
   return readCoverage(`## Published
 ${header}
-${rows.join("\n")}
+${rows.map(row => row + " 2026-12-16T01:23:45Z | Example bot | unknown |").join("\n")}
 ## Previously covered elsewhere
 ${header}
-${elsewhere}`);
+${elsewhere} | | |`);
 }
 const next = (date, name = "Binary Search", aliases = "") =>
   `| ${date} | Second | ${name} | ${aliases} | feature | bus-capacity |`;
@@ -46,8 +47,29 @@ test("related techniques remain distinct and published type matches frontmatter"
   const date = "2026-12-15";
   const { matchPost, groupFor } = coverage([first, next(date, algorithm)]);
   assert.notEqual(groupFor(algorithm), groupFor("Binary Search"));
-  const post = { date, title: "Second", algorithm, featured: true };
+  const post = { ...attribution, date, title: "Second", algorithm, featured: true };
   matchPost(post, "second.md");
   assert.throws(() => matchPost({...post, featured: false}, "second.md"), /coverage type/);
   assert.throws(() => matchPost({...post, title: "Missing"}, "second.md"), /missing Published/);
+});
+
+test("post credits preserve creation time independently of publication date", () => {
+  const { matchPost } = coverage([first]);
+  const post = { ...attribution, date: "2026-12-15", title: "First", algorithm: "Binary Search", featured: false };
+  matchPost(post, "first.md");
+  for (const field of Object.keys(attribution)) {
+    assert.throws(() => matchPost({...post, [field]: "different"}, "first.md"), /disagrees/);
+  }
+});
+
+test("image credits require the matching publication date, path and full UTC time", () => {
+  const table = `| Date | Image | Created UTC | Generator | Model |
+| --- | --- | --- | --- | --- |
+| 2026-12-15 | /images/example.png | 2026-12-16T01:23:45.678Z | Image bot | unknown |`;
+  const match = readImages(table);
+  match("2026-12-15", "/images/example.png");
+  assert.throws(() => match("2026-12-16", "/images/example.png"), /missing image credit/);
+  assert.throws(() => match("2026-12-15", "/images/other.png"), /missing image credit/);
+  assert.throws(() => readImages(table.replace("T01:23:45.678Z", "")), /timestamp/);
+  assert.throws(() => readImages(table.replace("unknown", "")), /missing generator or model/);
 });

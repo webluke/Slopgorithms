@@ -2,6 +2,9 @@
 title: "The Pizza Rush"
 algorithm: "Sliding Window"
 date: 2026-12-15
+createdAt: "2026-12-16T00:44:29.676Z"
+generatedBy: "OpenAI Codex"
+model: "gpt-6.3-astra"
 featured: false
 icon: "🍕"
 description: "Find the busiest hour at a pizza shop from quarter-hour order counts."

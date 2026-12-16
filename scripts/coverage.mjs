@@ -1,6 +1,42 @@
-const columns = ["Date", "Title", "Algorithm", "Aliases", "Type", "Scenario"];
+const creditColumns = ["Created UTC", "Generator", "Model"];
+const columns = ["Date", "Title", "Algorithm", "Aliases", "Type", "Scenario", ...creditColumns];
 const sections = ["Published", "Previously covered elsewhere"];
 const dayMs = 86_400_000;
+
+function credit(createdAt, generatedBy, model, source) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(createdAt) ||
+      isNaN(Date.parse(createdAt)) ||
+      !new Date(createdAt).toISOString().startsWith(createdAt.slice(0, 19))) {
+    throw new Error(`${source}: expected a full UTC timestamp ending in Z`);
+  }
+  if (!generatedBy || !model) throw new Error(`${source}: missing generator or model`);
+  return { createdAt, generatedBy, model };
+}
+
+export function readImages(history) {
+  const images = new Map();
+  const header = ["Date", "Image", ...creditColumns];
+  const lines = history.split(/\r?\n/).map(line => line.trim()).filter(line => line.startsWith("|"));
+  if (lines.length < 2) throw new Error("Missing image history table");
+  for (const [i, line] of lines.entries()) {
+    const cells = line.slice(1, -1).split("|").map(cell => cell.trim());
+    if (!line.endsWith("|") || cells.length !== header.length ||
+        (i === 0 && cells.some((cell, j) => cell !== header[j])) ||
+        (i === 1 && cells.some(cell => !/^:?-{3,}:?$/.test(cell)))) {
+      throw new Error(`content/images.md: malformed row ${line}`);
+    }
+    if (i < 2) continue;
+    const [date, image, createdAt, generator, model] = cells;
+    credit(createdAt, generator, model, image);
+    if (images.has(image)) throw new Error(`Duplicate image credit: ${image}`);
+    images.set(image, date);
+  }
+  return (date, image) => {
+    if (images.get(image) !== date) {
+      throw new Error(`content/images.md: missing image credit for ${image} on ${date}`);
+    }
+  };
+}
 
 function key(value, source) {
   const normalized = typeof value === "string" &&
@@ -71,7 +107,7 @@ export function readCoverage(history) {
       if (tableLine === 2) seen.add(section);
       continue;
     }
-    const [date, title, algorithm, aliases, type, scenario] = cells;
+    const [date, title, algorithm, aliases, type, scenario, createdAt, generator, model] = cells;
     const local = section === "Published";
     const row = rowKey(date, title, algorithm, source);
     if (local || title) {
@@ -92,7 +128,7 @@ export function readCoverage(history) {
       for (const alias of aliases.split(",")) names.connect(name, key(alias.trim(), source));
     }
     const featured = type === "feature";
-    if (local) published.set(row, featured);
+    if (local) published.set(row, { featured, ...credit(createdAt, generator, model, source) });
     events.push({ name, algorithm, date, featured, scenario, source });
   }
   for (const section of sections) {
@@ -117,10 +153,15 @@ export function readCoverage(history) {
     nextUse.set(group, next.toISOString().slice(0, 10));
   }
 
-  function matchPost({date, title, algorithm, featured}, file) {
+  function matchPost(post, file) {
+    const {date, title, algorithm, featured} = post;
     const row = rowKey(date, title, algorithm, file);
-    if (!published.has(row)) throw new Error(`${file}: missing Published entry for ${row}`);
-    if (published.get(row) !== featured) throw new Error(`${file}: coverage type disagrees with featured`);
+    const entry = published.get(row);
+    if (!entry) throw new Error(`${file}: missing Published entry for ${row}`);
+    if (entry.featured !== featured) throw new Error(`${file}: coverage type disagrees with featured`);
+    for (const field of ["createdAt", "generatedBy", "model"]) {
+      if (entry[field] !== post[field]) throw new Error(`${file}: ${field} disagrees with content/covered.md`);
+    }
     return row;
   }
 

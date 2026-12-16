@@ -13,6 +13,10 @@ npm run dev
 
 Run `npm run check` for Astro and TypeScript diagnostics, `npm run build` to generate the site, and `npm run preview` to serve the production build.
 
+### Writing prose in Astro
+
+Keep each sentence with inline links or code on one source line in `.astro` files. Use ordinary spaces around inline elements and break lines between sentences. Check the rendered text after formatting to catch missing spaces.
+
 ## Cloudflare Pages
 
 - Build command: npm run build
@@ -30,13 +34,17 @@ Give your publishing bot [DAILY.md](DAILY.md) as its instructions. [Coverage his
 
 Add five Markdown files to `src/content/posts/YYYY-MM-DD/`. Match the folder to the frontmatter date. Use a short kebab-case filename unique within that day. Copy `shortest-route-home.md` for a feature and `busiest-pizza-hour.md` for a bonus. Give them the same date. Set `dailyTitle` on the feature only. Save its 1440 × 600 PNG as `public/images/YYYY-MM-DD-slug.png` and reference it as `/images/YYYY-MM-DD-slug.png`. Give each bonus one emoji.
 
-The bot adds five matching rows to the Published table in `content/covered.md`, commits the seven files and pushes to `master`. It needs no Node.js installation. Cloudflare Workers Builds runs the configured build on push.
+The bot adds five matching rows to the Published table in `content/covered.md` and one to [image history](content/images.md), commits the eight files and pushes to `master`. It needs no Node.js installation. Cloudflare Workers Builds runs the configured build on push.
+
+### Generation credits
+
+Record each post’s original UTC creation timestamp, generator and model ID in frontmatter and copy them to the Published table. The date controls publication separately. Record each image’s own timestamp and generator in the image history. Use the reported identifier as supplied, `unknown` when unavailable, or `N/A` for a procedural image renderer. The build checks that records match. It cannot authenticate the generator or verify the code examples.
 
 ### Returning algorithms
 
 Prefer new topics. Wait 90 UTC calendar days after a bonus or 180 after a feature before reusing an algorithm. The boundary day is eligible. Every appearance resets the clock. Titles and algorithm/scenario pairs remain unique permanently. A scenario is a stable label for a specific problem, such as `fastest-commute`. Editorial review catches similar stories with different labels.
 
-Both tables use Date, Title, Algorithm, Aliases, Type and Scenario. Type must match the post (`feature` or `bonus`). External stories can omit an unknown title and use `unknown` for a 90-day cooldown. They do not generate pages. Comma-separated aliases connect entries across both tables, even through other aliases. The site links related published examples automatically. Run `node --test scripts/coverage.test.mjs` to test eligibility rules.
+Both coverage tables use Date, Title, Algorithm, Aliases, Type, Scenario, Created UTC, Generator and Model. External entries can leave the last three cells empty. Type must match the post (`feature` or `bonus`). External stories can omit an unknown title and use `unknown` for a 90-day cooldown. They do not generate pages. Comma-separated aliases connect entries across both tables, even through other aliases. The site links related published examples automatically. Run `node --test scripts/coverage.test.mjs` to test eligibility rules.
 
 The build checks every date represented in the posts, including scheduled days. It checks coverage, duplicates, the daily mix, section headings, C# blocks and featured images before running Astro diagnostics and generating the site. It never writes to the coverage file. Days with no posts require no entries. Developers can run `npm run validate` for the content checks alone.
 
@@ -45,6 +53,9 @@ The build checks every date represented in the posts, including scheduled days. 
 title: "Find the largest order"
 algorithm: "Linear Scan"
 date: 2026-12-15
+createdAt: "2026-12-15T04:35:01.123Z"
+generatedBy: "Example bot"
+model: "unknown"
 featured: false
 icon: "🍕"
 description: "Find the largest order in a nonempty batch."

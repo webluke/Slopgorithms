@@ -1,0 +1,8 @@
+# Featured image history
+
+Use one row per featured image. Date is the publication day. Created UTC records the actual render time.
+The first image was drawn by `scripts/landscape.py`. Its timestamp comes from the original PNG.
+
+| Date | Image | Created UTC | Generator | Model |
+| --- | --- | --- | --- | --- |
+| 2026-12-15 | /images/2026-12-15-shortest-route-home.png | 2026-12-16T00:40:01.999Z | Python/Pillow | N/A |
