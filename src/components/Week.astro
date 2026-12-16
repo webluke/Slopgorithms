@@ -1,11 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import DayGrid from "./DayGrid.astro";
-import { archive, dayUrl, add, iso, format, url } from "../lib/archive";
+import WeekPicker from "./WeekPicker.astro";
+import { archive, dayUrl } from "../lib/archive";
+import { add, iso, format } from "../lib/calendar";
 import {
   CalendarDays,
-  ChevronLeft,
-  ChevronRight,
   Terminal,
 } from "@lucide/astro";
 interface Props {
@@ -14,13 +14,7 @@ interface Props {
 const { week } = Astro.props;
 const { byDay, weeks } = await archive();
 const index = weeks.indexOf(week);
-const older = weeks[index + 1],
-  newer = weeks[index - 1];
 const days = Array.from({ length: 7 }, (_, i) => add(new Date(week), i));
-const range =
-  format(days[0], { month: "short", day: "numeric" }) +
-  " – " +
-  format(days[6], { month: "short", day: "numeric", year: "numeric" });
 ---
 
 <Base title={index ? "Week of " + week : "Daily Algorithms"}>
@@ -31,27 +25,9 @@ const range =
       </h1>
       <p>Everyday problems, solved in code.</p>
     </div>
-    <nav class="pager" aria-label="Browse weeks">
-      <a
-        href={older ? url(older) : undefined}
-        aria-disabled={!older}
-        aria-label="Previous week"
-      >
-        <ChevronLeft size={18} />
-      </a>
-      <span>
-        <CalendarDays size={16} />
-        {range}
-      </span>
-      <a
-        href={newer ? (index === 1 ? "/" : url(newer)) : undefined}
-        aria-disabled={!newer}
-        aria-label="Next week"
-      >
-        <ChevronRight size={18} />
-      </a>
-    </nav>
+    <WeekPicker {weeks} {index} />
   </div>
+  {!days.some(day => byDay.has(iso(day))) && <p>No posts this week.</p>}
   {days
     .slice()
     .reverse()
@@ -82,7 +58,7 @@ const range =
   <nav class="days" aria-label="Days this week">
     {days.map((day) => (
       <a
-        href={byDay.has(iso(day)) ? "#" + iso(day) : undefined}
+        href={byDay.has(iso(day)) ? dayUrl(iso(day)) : undefined}
         aria-disabled={!byDay.has(iso(day))}
       >
         {format(day, { weekday: "short" })} <b>{day.getUTCDate()}</b>

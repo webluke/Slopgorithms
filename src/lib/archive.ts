@@ -1,13 +1,7 @@
 import { getCollection } from "astro:content";
 
-export const iso = (date: Date) => date.toISOString().slice(0, 10);
-export const add = (date: Date, days: number) =>
-  new Date(+date + days * 86400000);
-export const monday = (date: Date) =>
-  iso(add(date, -((date.getUTCDay() + 6) % 7)));
-export const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
-  date.toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
-export const url = (week: string) => "/week/" + week + "/";
+import { iso, weekStart, weekRange } from "./calendar";
+export { iso, format } from "./calendar";
 
 export const dayUrl = (day: string) => `/posts/${day}/`;
 export const postUrl = (id: string) => `/posts/${id}/`;
@@ -25,6 +19,8 @@ export async function archive() {
     else entries.push(post);
     byDay.set(day, entries);
   }
-  const weeks = [...new Set(posts.map((p) => monday(p.data.date)))];
+  const weeks = posts.length
+    ? weekRange(weekStart(posts[posts.length - 1].data.date), weekStart(posts[0].data.date))
+    : [weekStart(new Date())];
   return { posts, weeks, byDay };
 }

@@ -1,21 +1,22 @@
 ---
 import Base from "../../layouts/Base.astro";
 import DayGrid from "../../components/DayGrid.astro";
-import { archive, dayUrl, format, monday, url } from "../../lib/archive";
+import { archive, dayUrl, format } from "../../lib/archive";
+import { weekStart, weekUrl } from "../../lib/calendar";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "@lucide/astro";
 
 export async function getStaticPaths() {
   const { byDay, weeks } = await archive();
   const dates = [...byDay.keys()]; // Newest first, skipping unpublished dates.
   return dates.map((date, i) => {
-    const week = monday(new Date(date));
+    const week = weekStart(new Date(date));
     return {
       params: { date },
       props: {
         posts: byDay.get(date)!,
         previous: dates[i + 1],
         next: dates[i - 1],
-        weekLink: (week === weeks[0] ? "/" : url(week)) + "#" + date,
+        weekLink: weekUrl(week, weeks[0]) + "#" + date,
       },
     };
   });

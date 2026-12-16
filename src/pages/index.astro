@@ -1,7 +1,7 @@
 ---
 import Week from "../components/Week.astro";
-import { archive, monday } from "../lib/archive";
+import { archive } from "../lib/archive";
 const { weeks } = await archive();
 ---
 
-<Week week={weeks[0] ?? monday(new Date())} />
+<Week week={weeks[0]} />

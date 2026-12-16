@@ -1,0 +1,175 @@
+---
+import { CalendarDays, ChevronLeft, ChevronRight, ChevronDown } from "@lucide/astro";
+import { add, format, iso, weekUrl } from "../lib/calendar";
+
+interface Props {
+  weeks: string[];
+  index: number;
+}
+const { weeks, index } = Astro.props;
+const selected = weeks[index];
+const latest = weeks[0];
+const first = weeks[weeks.length - 1];
+const older = weeks[index + 1];
+const newer = weeks[index - 1];
+const start = new Date(selected);
+const end = add(start, 6);
+const range = start.toLocaleDateString("en-US", {
+  timeZone: "UTC", month: "short", day: "numeric",
+  year: start.getUTCFullYear() !== end.getUTCFullYear() ? "numeric" : undefined,
+}) + " – " + format(end, {month: "short", day: "numeric", year: "numeric"});
+const last = [iso(add(new Date(latest), 6)), iso(new Date())].sort()[0];
+---
+
+<nav class="week-controls" aria-label="Browse weeks">
+  {index > 0 && <a href="/" class="today">Today</a>}
+  <div class="pager">
+    <a href={older && weekUrl(older, latest)} aria-disabled={!older} aria-label="Previous week">
+      <ChevronLeft size={18} />
+    </a>
+    <details id="week-picker" data-first={first} data-last={last} data-selected={selected}>
+      <summary aria-label={"Choose week, " + range}>
+        <CalendarDays size={16} /> {range} <ChevronDown size={14} />
+      </summary>
+      <div class="calendar">
+        <div class="month">
+          <button type="button" aria-label="Previous month"><ChevronLeft size={18} /></button>
+          <strong aria-live="polite"></strong>
+          <button type="button" aria-label="Next month"><ChevronRight size={18} /></button>
+        </div>
+        <div class="row labels" aria-hidden="true">
+          {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(day => <span>{day}</span>)}
+        </div>
+        <div class="dates"></div>
+      </div>
+    </details>
+    <a href={newer && weekUrl(newer, latest)} aria-disabled={!newer} aria-label="Next week">
+      <ChevronRight size={18} />
+    </a>
+  </div>
+</nav>
+
+<script>
+  import { add, format, iso, weekStart, weekUrl } from "../lib/calendar";
+
+  const picker = document.querySelector<HTMLDetailsElement>("#week-picker")!;
+  const first = picker.dataset.first!;
+  const last = picker.dataset.last!;
+  const selected = picker.dataset.selected!;
+  const latest = weekStart(new Date(last));
+  const [prev, next] = picker.querySelectorAll("button");
+  const dates = picker.querySelector<HTMLElement>(".dates")!;
+  const summary = picker.querySelector("summary")!;
+  const initial = new Date(selected === latest ? last : selected);
+  let month = new Date(Date.UTC(initial.getUTCFullYear(), initial.getUTCMonth(), 1));
+
+  function draw() {
+    picker.querySelector("strong")!.textContent = format(month, {month: "long", year: "numeric"});
+    prev.disabled = iso(month).slice(0, 7) <= first.slice(0, 7);
+    next.disabled = iso(month).slice(0, 7) >= last.slice(0, 7);
+    dates.replaceChildren();
+    const monthEnd = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 0));
+    for (let sunday = new Date(weekStart(month)); sunday <= monthEnd; sunday = add(sunday, 7)) {
+      const row = document.createElement("div");
+      row.className = "row";
+      const week = iso(sunday);
+      if (week === selected) row.classList.add("selected");
+      for (let i = 0; i < 7; i++) {
+        const date = add(sunday, i);
+        const day = iso(date);
+        const enabled = day >= first && day <= last;
+        const cell = document.createElement(enabled ? "a" : "span");
+        cell.textContent = String(date.getUTCDate());
+        if (date.getUTCMonth() !== month.getUTCMonth()) cell.classList.add("outside");
+        if (cell instanceof HTMLAnchorElement) {
+          cell.href = weekUrl(week, latest);
+          cell.setAttribute("aria-label", "Week of " + format(sunday, {dateStyle: "long"}));
+          // Each date in a row opens the same week. Tab once per week.
+          if (i > 0) cell.tabIndex = -1;
+          if (week === selected) cell.setAttribute("aria-current", "page");
+        }
+        row.append(cell);
+      }
+      dates.append(row);
+    }
+  }
+
+  prev.onclick = () => { month.setUTCMonth(month.getUTCMonth() - 1); draw(); };
+  next.onclick = () => { month.setUTCMonth(month.getUTCMonth() + 1); draw(); };
+  picker.addEventListener("toggle", () => { if (picker.open) draw(); });
+  document.addEventListener("click", (event) => {
+    if (!picker.contains(event.target as Node)) picker.open = false;
+  });
+  picker.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      picker.open = false;
+      summary.focus();
+    }
+  });
+  picker.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget as Node)) picker.open = false;
+  });
+</script>
+
+<style>
+  .week-controls, summary, .month, .month button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .week-controls { font-size: 13px; }
+  .today { color: var(--green); padding: 8px; }
+  .today:hover { text-decoration: underline; }
+  .pager { position: relative; }
+  .pager details {
+    display: block;
+    padding: 0;
+    border-inline: 1px solid var(--line);
+  }
+  summary {
+    height: 100%;
+    justify-content: center;
+    padding: 0 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] summary { color: var(--green); }
+  .calendar {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(320px, 92vw);
+    padding: 12px;
+    background: #10141c;
+    border: 1px solid #374354;
+    border-radius: 10px;
+    box-shadow: 0 16px 36px #0008;
+  }
+  .month { justify-content: space-between; margin-bottom: 8px; }
+  .month strong { margin: 0; }
+  button:disabled { opacity: .32; cursor: default; background: none; }
+  .calendar :global(.row) {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    line-height: 36px;
+    border-radius: 6px;
+  }
+  .labels { color: var(--muted); font-size: 11px; }
+  .dates :global(.outside) { color: var(--muted); }
+  .dates :global(span) { opacity: .36; }
+  .dates :global(.selected), .dates :global(.row:has(a:hover, a:focus-visible)) {
+    background: #14362c;
+    color: var(--green);
+  }
+  @media (max-width: 740px) {
+    .week-controls { width: 100%; flex-wrap: wrap; gap: 4px; }
+    .today { margin-left: auto; }
+    .pager details { flex: 1; }
+    summary { padding: 0 3px; gap: 5px; }
+    .pager > a { padding: 0 9px; }
+    .calendar { width: 100%; }
+  }
+</style>

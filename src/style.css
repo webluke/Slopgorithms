@@ -164,9 +164,6 @@ p {
   gap: 10px;
   padding: 0 13px;
 }
-.pager span {
-  border-inline: 1px solid var(--line);
-}
 .pager [aria-disabled="true"] svg {
   color: #636e80;
 }
@@ -475,10 +472,6 @@ pre {
   .pager {
     width: 100%;
     font-size: 12px;
-  }
-  .pager span {
-    flex: 1;
-    padding: 0 4px;
   }
   .grid {
     grid-template-columns: 1fr;
