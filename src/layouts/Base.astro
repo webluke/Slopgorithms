@@ -1,0 +1,84 @@
+---
+import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "../style.css";
+import { Coffee, Rss, ArrowUpRight } from "@lucide/astro";
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  date?: Date;
+}
+const {
+  title,
+  description = "Daily algorithms explained through everyday problems, with working code in seven languages.",
+  image = "/images/2026-12-15-shortest-route-home.png",
+  date,
+} = Astro.props;
+const full = title + " | Slopgorithms";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const about = Astro.url.pathname.startsWith("/about");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090c11" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/logo.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Slopgorithms"
+      href="/rss.xml"
+    />
+    <meta property="og:type" content={date ? "article" : "website"} />
+    <meta property="og:site_name" content="Slopgorithms" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    {date && (
+      <meta property="article:published_time" content={date.toISOString()} />
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site)} />
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="/">
+          <img width="34" height="30" src="/logo.svg" alt="" />
+          Slopgorithms
+        </a>
+        <a class:list={{ active: !about && !date }} href="/">
+          Home
+        </a>
+        <a class:list={{ active: about }} href="/about/">
+          About
+        </a>
+        <a href="https://github.com/webluke/Slopgorithms">
+          GitHub <ArrowUpRight size={15} />
+        </a>
+        <a class="coffee" href="https://ko-fi.com/webluke">
+          <Coffee size={17} /> Ko-fi
+        </a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <span>© {new Date().getUTCFullYear()} Slopgorithms</span>
+      <a href="/rss.xml">
+        <Rss size={15} /> RSS feed
+      </a>
+    </footer>
+  </body>
+</html>

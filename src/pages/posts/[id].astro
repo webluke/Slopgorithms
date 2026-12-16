@@ -1,0 +1,99 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Lesson from "../../components/Lesson.astro";
+import { archive, monday, url, iso, format } from "../../lib/archive";
+import { ArrowLeft, ArrowRight, CalendarDays, Star } from "@lucide/astro";
+export async function getStaticPaths() {
+  const { posts, weeks } = await archive();
+  const byDay = new Map<string, typeof posts>();
+  for (const post of posts) {
+    const day = iso(post.data.date);
+    const entries = byDay.get(day) ?? [];
+    if (post.data.featured) entries.unshift(post);
+    else entries.push(post);
+    byDay.set(day, entries);
+  }
+  return posts.map((post) => {
+    const week = monday(post.data.date);
+    return {
+      params: { id: post.id },
+      props: {
+        post,
+        daily: byDay.get(iso(post.data.date))!,
+        back: (weeks[0] === week ? "/" : url(week)) + "#" + iso(post.data.date),
+      },
+    };
+  });
+}
+const { post, back, daily } = Astro.props;
+const { Content } = await render(post);
+const { data } = post;
+---
+
+<Base {...data}>
+  <article>
+    <a class="back" href={back}>
+      <ArrowLeft size={16} /> {format(data.date, { dateStyle: "long" })}
+    </a>
+    <div class="algorithm">{data.algorithm}</div>
+    <h1>
+      {data.icon} {data.title}
+    </h1>
+    <p>{data.description}</p>
+    {data.image && <img class="cover" src={data.image} alt="" />}
+    <Lesson code={data.code}>
+      <Content />
+    </Lesson>
+  </article>
+  <nav class="reading-list" aria-labelledby="daily-heading">
+    <h2 class="divider" id="daily-heading">
+      <CalendarDays size={19} />
+      <span class="day-heading">
+        <span>{daily[0].data.dailyTitle ?? "All posts"}</span>
+        <time datetime={iso(data.date)}>{format(data.date, { dateStyle: "long" })}</time>
+      </span>
+    </h2>
+    {daily.map(({ id, data: entry }) => {
+      const current = id === post.id;
+      return (
+        <a href={current ? undefined : "/posts/" + id + "/"}
+           aria-current={current ? "page" : undefined}>
+          <span class="symbol" aria-hidden="true">
+            {entry.featured ? <Star size={18} fill="currentColor" /> : entry.icon}
+          </span>
+          <span>{entry.title}</span>
+          {current ? <small>Reading</small> : <ArrowRight size={17} />}
+        </a>
+      );
+    })}
+  </nav>
+</Base>
+
+<style>
+  .reading-list {
+    max-width: 790px;
+    margin: 0 auto;
+  }
+  .reading-list a {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(14px, 2vw, 16px);
+    font-weight: 600;
+  }
+  .reading-list [aria-current] {
+    color: var(--green);
+    background: #0e241f;
+    border-radius: 7px;
+  }
+  .symbol {
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    color: var(--green);
+  }
+</style>

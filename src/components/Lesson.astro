@@ -1,0 +1,43 @@
+---
+import { Code } from "astro:components";
+import { keys, languages } from "../lib/languages";
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  code: CollectionEntry<"posts">["data"]["code"];
+}
+const { code } = Astro.props;
+const available = keys.filter((key) => code[key]);
+const html = await Astro.slots.render("default");
+const end = html.search(/<h2\b[^>]*>\s*4\./);
+---
+
+<Fragment set:html={end < 0 ? html : html.slice(0, end)} />
+<h2>3. The code</h2>
+<div class="editor">
+  <div role="group" aria-label="Programming language">
+    {available.map((key, i) => (
+      <button aria-pressed={i === 0} aria-controls={key}>
+        {languages[key]}
+      </button>
+    ))}
+  </div>
+  {available.map((key, i) => (
+    <div id={key} hidden={i !== 0}>
+      <Code code={code[key]!} lang={key} theme="tokyo-night" />
+    </div>
+  ))}
+</div>
+{end >= 0 && <Fragment set:html={html.slice(end)} />}
+<script>
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>(".editor button");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      for (const choice of buttons) {
+        choice.setAttribute("aria-pressed", String(choice === button));
+        document.getElementById(choice.getAttribute("aria-controls")!)!.hidden =
+          choice !== button;
+      }
+    });
+  }
+</script>

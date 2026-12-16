@@ -1,0 +1,69 @@
+# Slopgorithms
+
+A static Astro site for daily algorithm lessons. Astro Content Collections validate the Markdown at build time. Shiki highlights each implementation with Tokyo Night. Fonts, illustrations and code are served locally.
+
+## Local development
+
+Use Node.js 24 LTS and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run check` for Astro and TypeScript diagnostics, `npm run build` to generate the site, and `npm run preview` to serve the production build.
+
+## Cloudflare Pages
+
+- Build command: npm run build
+- Output directory: dist
+- Root directory: repository root
+- Environment variable: `NODE_VERSION=24`
+- The production origin defaults to `https://slopgorithms.com`. Set `SITE_URL` only to override it.
+
+The site is fully static. The production origin supplies canonical URLs, social images and RSS links. Update the GitHub link in `src/layouts/Base.astro` if the public repository has a different URL.
+
+## Publishing a day
+
+Give your publishing bot [DAILY.md](DAILY.md) as its instructions. [Coverage history](content/covered.md) tracks previously used titles and algorithms outside the published collection.
+
+Add five files to `src/content/posts/`. The filename becomes the permanent URL, so use a short, unique kebab-case slug. Copy `shortest-route-home.md` for a feature and `busiest-pizza-hour.md` for a bonus. Give them the same date. Set `dailyTitle` on the feature only. Save its 1440 × 600 PNG as `public/images/YYYY-MM-DD-slug.png` and reference it as `/images/YYYY-MM-DD-slug.png`. Give each bonus one emoji.
+
+Run `npm run check` and `npm run build`, then `npm run daily -- YYYY-MM-DD --append` to validate and register the day. Omit `--append` for a read-only check. Omitting the date selects today in Denver.
+
+```md
+---
+title: "Find the largest order"
+algorithm: "Linear Scan"
+date: 2026-12-15
+featured: false
+icon: "🍕"
+description: "Find the largest order in a nonempty batch."
+code:
+  csharp: |
+    static int Largest(int[] orders) => System.Linq.Enumerable.Max(orders);
+  python: |
+    def largest(orders):
+        return max(orders)
+---
+
+## 1. The real-world problem
+
+Describe the input and the result.
+
+## 2. How the algorithm works
+
+Walk through a small example.
+
+## 4. Why it's useful & real-world tweaks
+
+Discuss complexity, tradeoffs and edge cases.
+```
+
+Section 3 is generated before the heading starting with `4.`. Include C# in every daily post. The selector uses `csharp`, `cpp`, `java`, `kotlin`, `typescript`, `python`, `swift` in that order and selects the first available language.
+
+Each post automatically lists every post with the same date, featured first. No manual links are needed.
+
+Publication dates use America/Denver at build time. Rebuild on publication day for scheduled files to appear. The homepage shows the latest published Monday–Sunday week, newest day first. Older populated weeks use `/week/YYYY-MM-DD/` with the Monday date. The week controls skip empty weeks. The Today badge uses the reader's local calendar. RSS is at `/rss.xml`.
+
+The original pixel illustration is checked in. To regenerate it, run `python scripts/landscape.py` with Pillow installed. Python is optional for site development and deployment.
