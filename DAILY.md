@@ -34,11 +34,36 @@ Create the target folder and save each post as `src/content/posts/YYYY-MM-DD/SLU
 Keep the tone fun and lighthearted. Write like a developer explaining something interesting to a friend over coffee. Use everyday language and occasional dry humor. Skip textbook introductions, forced nerd jokes, jargon and corporate language. Get readers curious about the problem before naming the technique.
 
 - Open with a specific situation, a decision and a reason the outcome matters. Let the title describe the problem. Put the standard algorithm name in its own field. Read all five titles together and vary their openings and rhythm. Avoid repeating formulas like “Find the…” across the batch.
-- In every post, give a concrete input, walk through the steps and show the exact expected output. Explain each step in plain words before using technical terms. Show what happens in at least one tricky case. Explain costs in terms of how much work or memory grows as the input gets bigger.
-- Aim for 300–500 words for the feature and 150–250 words per bonus, excluding code and frontmatter. Write the same three Markdown sections for every post. End with a practical change the reader could try.
+- In every post, give a concrete input, walk through the steps and show the exact expected output. Explain each step in plain words before using technical terms. Show what happens in at least one tricky case. Explain costs in terms of how much work or memory grows as the input gets bigger. Do not use Big-O notation, formulas or math symbols in the prose. Describe cost in everyday terms, such as “doubling the floors barely changes the work.”
+- Aim for 300–500 words for the feature and 150–250 words per bonus, excluding code and frontmatter. Write the same three Markdown sections for every post. End with a practical change the reader could try. In a bonus, the tricky case may be a single sentence. The feature still gets a fuller tricky-case walkthrough.
 - Write a short description that makes sense on a card or in an RSS reader. Avoid repeating the title.
 - C# is required. Aim for all ten languages on every post. The other nine are encouraged but optional. Omit any implementation you cannot write correctly. Supported keys in display order are `csharp`, `cpp`, `java`, `kotlin`, `typescript`, `python`, `swift`, `go`, `vb`, `rust`. Use `vb` for Visual Basic .NET. Omit unavailable keys. Keep inputs, outputs and edge cases consistent. Test the worked example and a boundary case for each implementation where tools are available.
 - Use YAML literal blocks for code, indented with spaces. Replace all sample values below. Keep the three Markdown headings exactly as shown, including the straight apostrophe in `it's`. Each published lesson has four sections because Astro inserts **3. The code** from frontmatter and adds the full day’s links automatically.
+
+### Voice and structure
+
+- Anchor each algorithm in one physical, everyday analogy the reader already knows, such as ripples spreading in a pond for a shortest-path search or shuffling a deck of cards by hand for a shuffle. Introduce the analogy in section 2 before the steps.
+- In section 2, state the rule as a short numbered list of 4–6 plain steps. Then trace the concrete input through those steps round by round, and end with the exact output.
+- Include a “notice this” moment in the walkthrough. Point out where the worked example does something surprising or counterintuitive, such as a route skipping the obvious 4-minute road because going 2 + 1 via Main St is faster. Use this moment as the tricky case, or place it right next to it.
+- Write section 4 as three or four bullets, each opening with a short bold lead-in:
+  - **Where you've seen it:** where the reader has already met this algorithm in real life.
+  - **Common mistake:** the classic mistake people make with it.
+  - **Real-world tweaks:** how real products tweak or extend it.
+  - **Try this:** the practical change the reader could try. This is always the last bullet, and each post ends on it.
+- Keep the prose language-neutral, since a post can have up to ten language implementations. Do not name language- or library-specific APIs in the article text, such as `Random.Shared.Shuffle` or `PriorityQueue`. Put those tips in code comments instead.
+- Do not add sign-offs or filler flourishes. No closing jokes, “happy coding,” bedtime lines, or hype words like “gold,” “magic” or “game-changer.”
+
+Voice examples, for tone only. Do not copy their wording or scenario.
+
+Target tone:
+
+> Your washing machine is beeping, and the laundry room clock says 7:42. You have three baskets and one free dryer, and your neighbor has been “almost done” for twenty minutes. So who goes next? Picking whoever showed up first sounds fair until someone arrives with a single pillowcase and holds up a family of four. A better rule looks at how long each load actually takes, and it turns out that small change makes everyone wait less on average.
+
+Avoid these:
+
+> In computing, task scheduling is the process by which resources are allocated to a set of tasks according to predefined criteria. This article examines the theoretical foundations of scheduling policies and their efficiency characteristics.
+>
+> Get ready to sort your laundry like a pro! This load-bearing algorithm is pure magic and a total game-changer for your wash day.
 
 ### Feature template
 
