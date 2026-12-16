@@ -20,7 +20,7 @@ Generate the next day’s Slopgorithms posts and one X draft for the featured ar
 
 - Start from an up-to-date checkout of `origin/master`. Check `git status -sb` and fast-forward with `git pull --ff-only origin master` on `master`. Leave unrelated changes alone. Do not push unrelated local commits.
 - Read Markdown frontmatter across all dated folders in `src/content/posts/` and the history in `content/covered.md`. Read Published and Previously covered elsewhere, including dates, types, aliases and scenarios. If the file is missing, restore it from Git history so external topics are preserved.
-- Count posts whose frontmatter date matches the target date. If all five posts, the PNG, both credit histories and the social draft are complete on GitHub, return the saved draft for review without another commit. If only the push is pending, verify the existing commit and retry the push. For a partial batch, fill only the missing slots. If a partial batch already has a post with `featured: true`, keep that feature and do not pick a different one. If only the draft is missing, use the existing feature and image. Preserve existing posts, artwork and edits to drafts.
+- Count posts whose frontmatter date matches the target date. If all five posts, the PNG, its drawing script (for procedural art), both credit histories and the social draft are complete on GitHub, return the saved draft for review without another commit. If only the push is pending, verify the existing commit and retry the push. For a partial batch, fill only the missing slots. If a partial batch already has a post with `featured: true`, keep that feature and do not pick a different one. If only the draft is missing, use the existing feature and image. Preserve existing posts, artwork and edits to drafts.
 - Prefer algorithms that are new to the archive. Always choose five different algorithms and fresh titles. Never reuse a title or pair the same algorithm with the same real-world problem, even after a long break.
 - Combine each algorithm’s history across both tables and all aliases. Count UTC calendar days since the last appearance. Wait **180 days after the last appearance**, whether it was a feature, bonus or unknown entry. The exact 180th day is eligible. Check future rows too so the new post doesn't invalidate a scheduled one.
 - Revisit a topic only when a different application teaches something worthwhile. After a commute story, try using Dijkstra’s algorithm to route packages through a warehouse. Explore a new representation, optimization or tradeoff. Changing character names or swapping one food for another doesn't count.
@@ -112,11 +112,23 @@ Use this frontmatter for the four posts not chosen as the feature. Use the same 
 
 ## 3. Generate the feature image
 
-Check recent feature images and vary the setting, subject, camera angle and composition while keeping the pixel-art style consistent. Write a short prompt based on the featured story. Replace the bracketed scene with a concrete subject, action and setting.
+Choose between native image generation and original procedural pixel art using Python and Pillow. Pick the method that best suits the featured story. Review recent artwork, `scripts/landscape.py` and `public/images/2026-12-15-shortest-route-home.png` for palette, shading and pixel scale. Vary the setting, subject, camera angle and composition.
+
+### Native image generation
+
+Write a short prompt based on the featured story. Replace the bracketed scene with a concrete subject, action and setting.
 
 > Draw [the real-world scene] as an original, detailed 1980s pixel-art illustration. Use a wide 12:5 cinematic composition, deep navy shadows, vivid neon accents and clear silhouettes. Center the action with room around the edges. Keep the upper-left corner quiet for the Featured badge. No text, numbers, lettering, logos, borders or watermarks.
 
-- Generate the image and inspect it. If necessary, crop around the subject and resize without stretching. Use nearest-neighbor scaling for crisp pixel art. Export a **1440 × 600 px PNG**. Aim for under 300 KB where quality allows.
+### Python and Pillow
+
+- Create `scripts/art/` if needed. Save the day's original drawing script as `scripts/art/YYYY-MM-DD-SLUG.py` using the publication date and the featured article's slug. Leave `scripts/landscape.py` and earlier artwork intact. The reference script writes to the original December 15 PNG, so do not run it to generate a new image.
+- Follow the same visual brief above. For crisp pixels, try drawing at 360 × 150 and scaling up 4× with nearest-neighbor sampling. Use a fixed seed for any randomness so the illustration can be reproduced.
+- Run `python scripts/art/YYYY-MM-DD-SLUG.py` from the repository root. The script must write `public/images/YYYY-MM-DD-SLUG.png` directly. Commit both files so the hosting build never needs to run Python.
+
+### Final checks for either method
+
+- Inspect the finished image. If necessary, crop around the subject and resize without stretching. Use nearest-neighbor scaling for crisp pixel art. Export a **1440 × 600 px PNG**. Aim for under 300 KB where quality allows.
 - Save it as `public/images/YYYY-MM-DD-SLUG.png`, matching the feature’s filename stem. The frontmatter path starts with `/images/`. Keep the prompt out of the post. If image generation fails, report the missing asset and leave the day uncommitted.
 
 ## 4. Draft one post for X
@@ -158,13 +170,15 @@ Append new rows to **Published** in `content/covered.md`, above **Previously cov
 
 Append one row to `content/images.md` for the feature. Use the publication date and exact image path from the post. Replace every placeholder with the actual credit. Preserve previous days and skip duplicate rows.
 
+For procedural art, record `Python/Pillow` as Generator and `N/A` as Model. For native generation, record the actual image tool and its reported model ID, or `unknown` if unavailable. Using Pillow only to crop or resize an AI-generated image does not change its generator.
+
 ```md
 | Date | Image | Created UTC | Generator | Model |
 | --- | --- | --- | --- | --- |
 | YYYY-MM-DD | /images/YYYY-MM-DD-SLUG.png | IMAGE_TIMESTAMP | IMAGE_TOOL | IMAGE_MODEL |
 ```
 
-Review the five posts, image and social draft. Stage only the day’s five article files, its PNG, `content/covered.md`, `content/images.md` and `content/social/YYYY-MM-DD.md` by exact path. Review `git diff --cached --stat` and `git diff --cached --check`. Keep unrelated changes out of the commit. If the day is incomplete, report what is missing and stop before committing.
+Review the five posts, image and social draft. Stage the day’s five article files, its PNG, `content/covered.md`, `content/images.md` and `content/social/YYYY-MM-DD.md` by exact path. For procedural art, also stage `scripts/art/YYYY-MM-DD-SLUG.py`. Review `git diff --cached --stat` and `git diff --cached --check`. Keep unrelated changes out of the commit. If the day is incomplete, report what is missing and stop before committing.
 
 Commit with the exact message `Add algorithms for YYYY-MM-DD` using the target date. Run `git push origin master`. If the push is rejected, report the error and preserve the commit. Never force-push.
 
