@@ -84,6 +84,6 @@ You draw a blue line, a pink star and an orange sun. Two taps on Undo should lea
 
 Use positive integers as stroke IDs and zero as Undo. Push each stroke onto a stack. On Undo, pop the newest stroke if one exists. The top holds the last surviving stroke. For `[4, 8, 2, 0, 0]`, removing 2 and then 8 leaves 4. Return zero for a blank canvas.
 
-## 4. Why it’s useful & real-world tweaks
+## 4. Why it's useful & real-world tweaks
 
 Processing n events takes O(n) time and at most O(n) space. To add Redo, move undone strokes to a second stack. When the artist draws a new stroke, clear that stack because the edit history has branched.

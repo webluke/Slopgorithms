@@ -156,6 +156,6 @@ Start at intersection 0 with a time of zero. Pick the unvisited intersection wit
 
 Try `[[0,2,9],[-1,0,3],[-1,-1,0]]`. The first pass sets home to 9. The cafe comes next, improving home to `2 + 3 = 5`. The function returns the time to the last intersection, or `-1` if unreachable.
 
-## 4. Why it’s useful & real-world tweaks
+## 4. Why it's useful & real-world tweaks
 
 Scanning a matrix takes O(V²) time and O(V) extra space for V intersections. Use a nonempty matrix with totals below the integer limit. For sparse street maps, store only actual roads and use a min-heap. Save the previous intersection on each improvement to reconstruct the turns. If traffic changes, refresh the weights and run the search again.

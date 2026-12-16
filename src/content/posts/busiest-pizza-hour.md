@@ -92,6 +92,6 @@ You have one extra cook for exactly an hour. Sales come in 15-minute buckets, so
 
 Keep a running total of the last four buckets. Add each new count and remove the one that just fell out of the hour. Record the largest complete total. With `[2, 4, 1, 6, 8]`, the first hour has 13 orders. Sliding one step drops 2 and adds 8, bringing the peak to 19.
 
-## 4. Why it’s useful & real-world tweaks
+## 4. Why it's useful & real-world tweaks
 
 One pass takes O(n) time and O(1) extra space. Counts are nonnegative and fewer than four readings return zero. To schedule the shift, save the start index `i - 3` each time the best total increases. Using a strict comparison keeps the earliest tie.

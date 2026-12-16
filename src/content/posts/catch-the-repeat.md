@@ -73,6 +73,6 @@ Halfway through a long drive you hear a familiar intro. Did shuffle play that tr
 
 Start with an empty set. Before storing each track, check whether it’s already there. For `[7, 3, 9, 3, 7]`, the second 3 ends the scan. Even though 7 started the playlist, its repeat comes later. Return `-1` when every ID is unique.
 
-## 4. Why it’s useful & real-world tweaks
+## 4. Why it's useful & real-world tweaks
 
 Hash lookups take constant time on average, giving O(n) expected time and O(n) space. To report the gap between plays, replace the set with a map from track ID to its first index.

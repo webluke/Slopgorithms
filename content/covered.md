@@ -1,11 +1,19 @@
 # Covered algorithms
 
-Append one row per post using the exact frontmatter values. Keep past entries even if a post is retired.
+Keep past entries. Add new posts to Published. Separate equivalent names with commas.
 
-| Date | Title | Algorithm |
+## Published
+
+| Date | Title | Algorithm | Aliases |
+| --- | --- | --- | --- |
+| 2026-12-15 | The Pizza Rush | Sliding Window | Sliding Window Technique |
+| 2026-12-15 | Catch the Repeat Track | Hash Set | |
+| 2026-12-15 | Find the First Hard Level | Binary Search | Half-interval search, Bisection search |
+| 2026-12-15 | The Shortest Route Home | Dijkstra’s Algorithm | Dijkstra's shortest path, Dijkstra |
+| 2026-12-15 | Undo the Last Stroke | Stack | LIFO stack |
+
+## Retired
+
+| Algorithm | Aliases | Reason |
 | --- | --- | --- |
-| 2026-12-15 | The Pizza Rush | Sliding Window |
-| 2026-12-15 | Catch the Repeat Track | Hash Set |
-| 2026-12-15 | Find the First Hard Level | Binary Search |
-| 2026-12-15 | The Shortest Route Home | Dijkstra’s Algorithm |
-| 2026-12-15 | Undo the Last Stroke | Stack |
+| Topological Sort | Topological ordering, Kahn's algorithm | Covered in the pasta post outside this repository |

@@ -30,7 +30,9 @@ Give your publishing bot [DAILY.md](DAILY.md) as its instructions. [Coverage his
 
 Add five files to `src/content/posts/`. The filename becomes the permanent URL, so use a short, unique kebab-case slug. Copy `shortest-route-home.md` for a feature and `busiest-pizza-hour.md` for a bonus. Give them the same date. Set `dailyTitle` on the feature only. Save its 1440 × 600 PNG as `public/images/YYYY-MM-DD-slug.png` and reference it as `/images/YYYY-MM-DD-slug.png`. Give each bonus one emoji.
 
-The bot appends five matching rows to `content/covered.md`, commits the seven files and pushes to `master`. It needs no Node.js installation. Once Cloudflare Pages is connected to GitHub, each push runs the configured build.
+The bot adds five matching rows to the Published table in `content/covered.md`, commits the seven files and pushes to `master`. It needs no Node.js installation. Once Cloudflare Pages is connected to GitHub, each push runs the configured build.
+
+The validator checks algorithm names and comma-separated aliases against both tables, ignoring case, spacing and punctuation. Retired topics reserve names without requiring posts. Run `node --test scripts/coverage.test.mjs` to test these rules.
 
 The build checks every date represented in the posts, including scheduled days. It checks coverage, duplicates, the daily mix, section headings, C# blocks and featured images before running Astro diagnostics and generating the site. It never writes to the coverage file. Days with no posts require no entries. Developers can run `npm run validate` for the content checks alone.
 

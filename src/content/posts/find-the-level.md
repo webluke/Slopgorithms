@@ -84,6 +84,6 @@ Search the half-open range `[lo, hi)`. If the middle rating beats your score, ke
 
 For `[1, 3, 3, 8]` and a score of 3, the answer is index 3. Equal ratings are still practice. If nothing qualifies, return the length.
 
-## 4. Why it’s useful & real-world tweaks
+## 4. Why it's useful & real-world tweaks
 
 Each comparison halves the remaining range, so the search costs O(log n) time and O(1) space. The same upper-bound operation finds the first departure after a given time. For an inclusive cutoff, change the comparison to `>=`.
