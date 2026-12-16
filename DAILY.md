@@ -20,14 +20,16 @@ Generate the next day’s Slopgorithms posts and one X draft for the featured ar
 
 - Start from an up-to-date checkout of `origin/master`. Check `git status -sb` and fast-forward with `git pull --ff-only origin master` on `master`. Leave unrelated changes alone. Do not push unrelated local commits.
 - Read Markdown frontmatter across all dated folders in `src/content/posts/` and the history in `content/covered.md`. Read Published and Previously covered elsewhere, including dates, types, aliases and scenarios. If the file is missing, restore it from Git history so external topics are preserved.
-- Count posts whose frontmatter date matches the target date. If all five posts, the PNG, both credit histories and the social draft are complete on GitHub, return the saved draft for review without another commit. If only the push is pending, verify the existing commit and retry the push. For a partial batch, fill only the missing slots. If only the draft is missing, use the existing feature and image. Preserve existing posts, artwork and edits to drafts.
+- Count posts whose frontmatter date matches the target date. If all five posts, the PNG, both credit histories and the social draft are complete on GitHub, return the saved draft for review without another commit. If only the push is pending, verify the existing commit and retry the push. For a partial batch, fill only the missing slots. If a partial batch already has a post with `featured: true`, keep that feature and do not pick a different one. If only the draft is missing, use the existing feature and image. Preserve existing posts, artwork and edits to drafts.
 - Prefer algorithms that are new to the archive. Always choose five different algorithms and fresh titles. Never reuse a title or pair the same algorithm with the same real-world problem, even after a long break.
-- Combine each algorithm’s history across both tables and all aliases. Count UTC calendar days since the last appearance. Wait **90 days after a bonus or unknown entry** and **180 days after a feature**. The previous entry determines the wait. The exact 90th or 180th day is eligible. Check future rows too so the new post doesn't invalidate a scheduled one.
+- Combine each algorithm’s history across both tables and all aliases. Count UTC calendar days since the last appearance. Wait **90 days after a bonus or unknown entry** and **180 days after a feature**. The previous entry determines the wait. The exact 90th or 180th day is eligible. Check future rows too so the new post doesn't invalidate a scheduled one. Because any of the day’s five posts might be chosen as the feature, choose all five algorithms so that each one is eligible under the 180-day feature rule.
 - Revisit a topic only when a different application teaches something worthwhile. After a commute story, try using Dijkstra’s algorithm to route packages through a warehouse. Explore a new representation, optimization or tradeoff. Changing character names or swapping one food for another doesn't count.
 - Binary Search and Half-interval Search share a cooldown. Binary Search on Answer can stand on its own when the lesson teaches how to test candidate solutions for feasibility.
-- Choose five different settings. If one story is about pizza, save the bakery story for another day. Draw from cooking, deliveries, games, home repairs, budgeting, school, music, travel and other everyday activities. Pick a short, playful daily title such as “The Pasta Protocols” that fits the day’s stories.
+- Choose five different settings. If one story is about pizza, save the bakery story for another day. Draw from cooking, deliveries, games, home repairs, budgeting, school, music, travel and other everyday activities. The daily title, such as “The Pasta Protocols,” is picked after the feature is chosen in section 2.
 
-## 2. Write one feature and four bonuses
+## 2. Write five posts, then pick the feature
+
+Write all five posts to the same standard first, without deciding which one will be featured. The four posts that aren't featured get no image or X link, but they should be the same quality as the feature.
 
 Create the target folder and save each post as `src/content/posts/YYYY-MM-DD/SLUG.md`. The folder name must exactly match the UTC frontmatter date. Use a lowercase hyphenated slug without a date prefix. Slugs must be unique within the day and may repeat across dates. Title and scenario rules still apply. The site generates `/posts/YYYY-MM-DD/` automatically. Do not add an archive file.
 
@@ -65,6 +67,14 @@ Avoid these:
 >
 > Get ready to sort your laundry like a pro! This load-bearing algorithm is pure magic and a total game-changer for your wash day.
 
+### Pick the feature
+
+- Once all five posts are written, reread them together and choose the coolest one as the feature. Prefer the post with the strongest hook and the most relatable situation, the most surprising “notice this” moment, a scene that will make a striking pixel-art illustration, and broad appeal for an X post.
+- Only choose a feature whose algorithm is eligible under the 180-day feature rule in section 1.
+- Give the chosen post the feature frontmatter: `featured: true`, plus `image` and `dailyTitle`. Give the other four the bonus frontmatter: `featured: false`, no `image` or `dailyTitle`, and one `icon` emoji. See the templates below.
+- After choosing the feature, pick a short, playful daily title that fits the day’s stories, including the feature.
+- If a partial batch already has a featured post, keep it. Write any missing posts to the same standard and do not pick a new feature.
+
 ### Feature template
 
 ```md
@@ -99,7 +109,7 @@ Explain the tradeoffs and a useful variation.
 
 ### Bonus changes
 
-Use the same headings and code structure. Set `featured: false`, remove both `image` and `dailyTitle`, and add one relevant emoji such as `icon: "🍕"`. Only the feature gets artwork.
+Use this frontmatter for the four posts not chosen as the feature. Use the same headings and code structure. Set `featured: false`, remove both `image` and `dailyTitle`, and add one relevant emoji such as `icon: "🍕"`. Only the feature gets artwork.
 
 ## 3. Generate the feature image
 
