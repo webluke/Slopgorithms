@@ -82,6 +82,38 @@ code:
         }
         return best
     }
+  go: |
+    func peak(orders []int) int {
+        sum, best := 0, 0
+        for i, count := range orders {
+            if i >= 4 {
+                sum -= orders[i-4]
+            }
+            sum += count
+            if i >= 3 && sum > best {
+                best = sum
+            }
+        }
+        return best
+    }
+  vb: |
+    Function Peak(orders As Integer()) As Integer
+        Dim total As Integer = 0
+        Dim best As Integer = 0
+        For i As Integer = 0 To orders.Length - 1
+            If i >= 4 Then total -= orders(i - 4)
+            total += orders(i)
+            If i >= 3 Then best = Math.Max(best, total)
+        Next
+        Return best
+    End Function
+  rust: |
+    fn peak(orders: &[i32]) -> i32 {
+        orders.windows(4)
+            .map(|hour| hour.iter().sum::<i32>())
+            .max()
+            .unwrap_or(0)
+    }
 ---
 
 ## 1. The real-world problem

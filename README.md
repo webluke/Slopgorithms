@@ -69,7 +69,7 @@ Walk through a small example.
 Discuss complexity, tradeoffs and edge cases.
 ```
 
-Section 3 is generated before the heading starting with `4.`. Include C# in every daily post. The selector uses `csharp`, `cpp`, `java`, `kotlin`, `typescript`, `python`, `swift` in that order and selects the first available language.
+Section 3 is generated before the heading starting with `4.`. Include C# in every daily post. Use `vb` for Visual Basic .NET. The selector uses `csharp`, `cpp`, `java`, `kotlin`, `typescript`, `python`, `swift`, `go`, `vb`, `rust` in that order and selects the first available language.
 
 Each post automatically lists every post with the same date, featured first. No manual links are needed.
 

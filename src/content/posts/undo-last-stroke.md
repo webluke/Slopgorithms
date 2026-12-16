@@ -74,6 +74,45 @@ code:
         }
         return strokes.last ?? 0
     }
+  go: |
+    func lastStroke(events []int) int {
+        var strokes []int
+        for _, id := range events {
+            if id != 0 {
+                strokes = append(strokes, id)
+            } else if len(strokes) > 0 {
+                strokes = strokes[:len(strokes)-1]
+            }
+        }
+        if len(strokes) == 0 {
+            return 0
+        }
+        return strokes[len(strokes)-1]
+    }
+  vb: |
+    Function LastStroke(events As Integer()) As Integer
+        Dim strokes As New System.Collections.Generic.Stack(Of Integer)()
+        For Each id As Integer In events
+            If id <> 0 Then
+                strokes.Push(id)
+            ElseIf strokes.Count > 0 Then
+                strokes.Pop()
+            End If
+        Next
+        Return If(strokes.Count = 0, 0, strokes.Peek())
+    End Function
+  rust: |
+    fn last_stroke(events: &[i32]) -> i32 {
+        let mut strokes = Vec::new();
+        for &id in events {
+            if id == 0 {
+                strokes.pop();
+            } else {
+                strokes.push(id);
+            }
+        }
+        strokes.pop().unwrap_or(0)
+    }
 ---
 
 ## 1. The real-world problem

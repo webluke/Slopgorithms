@@ -142,6 +142,92 @@ code:
         }
         return -1
     }
+  go: |
+    func minutes(roads [][]int) int {
+        n := len(roads)
+        dist := make([]int, n)
+        done := make([]bool, n)
+        for i := 1; i < n; i++ {
+            dist[i] = -1 // No route yet.
+        }
+        for {
+            u := -1
+            for i, d := range dist {
+                if !done[i] && d >= 0 && (u == -1 || d < dist[u]) {
+                    u = i
+                }
+            }
+            if u == -1 {
+                return -1
+            }
+            if u == n-1 {
+                return dist[u]
+            }
+            done[u] = true
+            for v, weight := range roads[u] {
+                if weight < 0 || done[v] {
+                    continue
+                }
+                candidate := dist[u] + weight
+                if dist[v] == -1 || candidate < dist[v] {
+                    dist[v] = candidate
+                }
+            }
+        }
+    }
+  vb: |
+    Function Minutes(roads As Integer()()) As Integer
+        Dim n As Integer = roads.Length
+        Dim dist(n - 1) As Integer
+        Dim done(n - 1) As Boolean
+        Array.Fill(dist, Integer.MaxValue)
+        dist(0) = 0
+
+        Do
+            Dim u As Integer = -1
+            For i As Integer = 0 To n - 1
+                If Not done(i) AndAlso (u = -1 OrElse dist(i) < dist(u)) Then
+                    u = i
+                End If
+            Next
+            If u = -1 OrElse dist(u) = Integer.MaxValue Then Return -1
+            If u = n - 1 Then Return dist(u)
+            done(u) = True
+
+            For v As Integer = 0 To n - 1
+                Dim weight As Integer = roads(u)(v)
+                If weight >= 0 AndAlso weight < dist(v) - dist(u) Then
+                    dist(v) = dist(u) + weight
+                End If
+            Next
+        Loop
+    End Function
+  rust: |
+    fn minutes(roads: &[Vec<i32>]) -> i32 {
+        let n = roads.len();
+        let mut dist = vec![i32::MAX; n];
+        let mut done = vec![false; n];
+        dist[0] = 0;
+
+        while let Some(u) = (0..n)
+            .filter(|&i| !done[i])
+            .min_by_key(|&i| dist[i])
+        {
+            if dist[u] == i32::MAX {
+                return -1;
+            }
+            if u == n - 1 {
+                return dist[u];
+            }
+            done[u] = true;
+            for (v, &weight) in roads[u].iter().enumerate() {
+                if weight >= 0 {
+                    dist[v] = dist[v].min(dist[u].saturating_add(weight));
+                }
+            }
+        }
+        -1
+    }
 ---
 
 ## 1. The real-world problem

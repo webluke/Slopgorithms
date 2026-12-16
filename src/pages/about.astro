@@ -1,18 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
+import { languages } from "../lib/languages";
+const languageList = new Intl.ListFormat("en-US").format(Object.values(languages));
 ---
 
 <Base
   title="About"
-  description="How to use Slopgorithms to practice one algorithm at a time."
+  description="Practice algorithms with everyday problems, worked examples and code in ten languages."
 >
   <article>
     <h1>
       About Slopgorithms<span class="cursor"></span>
     </h1>
     <p>
-      What does picking a pizza rush have in common with measuring peak network
-      traffic? Both get easier when you know how to slide a window.
+      A pizza shop can afford one extra cook for an hour. When should they
+      come in? The same trick that finds the busiest hour in the order log
+      can tell you when your website gets the most traffic.
+      Both problems use a <a href="/posts/busiest-pizza-hour/">sliding window</a>.
     </p>
     <p>
       Slopgorithms is a daily collection of short programming lessons. Each day
@@ -21,8 +25,16 @@ import Base from "../layouts/Base.astro";
     </p>
     <h2>Pick your language</h2>
     <p>
-      Switch between C#, C++, Java, Kotlin, TypeScript, Python and Swift where
-      available. Try changing one input or edge case before moving on.
+      Slopgorithms supports {languageList}. Every lesson starts with C#.
+      The buttons above the code show which other languages are available
+      for that problem. Visual Basic examples use .NET.
+    </p>
+    <h2>Try it two ways</h2>
+    <p>
+      In <a href="/posts/find-the-level/">Find the First Hard Level</a>,
+      try a score that matches two levels in a row. Which level comes next?
+      Compare the loop in Go with Rust’s <code>partition_point</code> to see
+      how both skip the ties.
     </p>
     <h2>Follow along</h2>
     <p>

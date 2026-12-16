@@ -63,6 +63,35 @@ code:
         }
         return -1
     }
+  go: |
+    func repeatTrack(tracks []int) int {
+        seen := make(map[int]bool)
+        for _, id := range tracks {
+            if seen[id] {
+                return id
+            }
+            seen[id] = true
+        }
+        return -1
+    }
+  vb: |
+    Function RepeatTrack(tracks As Integer()) As Integer
+        Dim seen As New System.Collections.Generic.HashSet(Of Integer)()
+        For Each id As Integer In tracks
+            If Not seen.Add(id) Then Return id
+        Next
+        Return -1
+    End Function
+  rust: |
+    fn repeat_track(tracks: &[i32]) -> i32 {
+        let mut seen = std::collections::HashSet::new();
+        for &id in tracks {
+            if !seen.insert(id) {
+                return id;
+            }
+        }
+        -1
+    }
 ---
 
 ## 1. The real-world problem

@@ -7,7 +7,7 @@ export const GET: APIRoute = async ({ site }) => {
   return rss({
     site: site!,
     title: "Slopgorithms",
-    description: "Daily algorithms in seven languages",
+    description: "Daily algorithms in ten languages",
     items: posts.map(({ id, data }) => ({
       title: data.title,
       pubDate: data.date,

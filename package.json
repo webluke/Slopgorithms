@@ -1,7 +1,7 @@
 {
   "name": "slopgorithms",
   "version": "1.0.0",
-  "description": "Daily algorithms explained in seven languages",
+  "description": "Daily algorithms explained in ten languages",
   "scripts": {
     "dev": "astro dev",
     "build": "npm run validate && astro check && astro build",

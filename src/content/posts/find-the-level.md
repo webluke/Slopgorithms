@@ -72,6 +72,37 @@ code:
         }
         return lo
     }
+  go: |
+    func firstHard(levels []int, score int) int {
+        lo, hi := 0, len(levels)
+        for lo < hi {
+            mid := lo + (hi-lo)/2
+            if levels[mid] > score {
+                hi = mid
+            } else {
+                lo = mid + 1
+            }
+        }
+        return lo
+    }
+  vb: |
+    Function FirstHard(levels As Integer(), score As Integer) As Integer
+        Dim lo As Integer = 0
+        Dim hi As Integer = levels.Length
+        While lo < hi
+            Dim mid As Integer = lo + (hi - lo) \ 2
+            If levels(mid) > score Then
+                hi = mid
+            Else
+                lo = mid + 1
+            End If
+        End While
+        Return lo
+    End Function
+  rust: |
+    fn first_hard(levels: &[i32], score: i32) -> usize {
+        levels.partition_point(|&rating| rating <= score)
+    }
 ---
 
 ## 1. The real-world problem
