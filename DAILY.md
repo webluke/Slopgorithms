@@ -1,12 +1,20 @@
 # Daily Slopgorithms publishing instructions
 
-Generate today’s Slopgorithms posts and push the completed day to GitHub on `master`. Do not run npm, install dependencies, build or deploy the site, or modify application code or configuration. Work from the repository root. Use the calendar date in America/Denver throughout the run. Replace YYYY-MM-DD and SLUG in all examples with the actual values.
+Generate the next day’s Slopgorithms posts and push the completed batch to GitHub on `master`. Do not run npm, install dependencies, build or deploy the site, or modify application code or configuration. Work from the repository root.
+
+## Nightly schedule and target date
+
+- Run at **04:30 UTC daily** (UTC cron `30 4 * * *`). In `America/Denver` this is 9:30 PM MST or 10:30 PM MDT on the preceding evening. For exactly 10 PM year-round, use `0 22 * * *` with the scheduler timezone set to `America/Denver` instead. Choose one schedule.
+- Use the **UTC calendar date of the scheduled run** as the target date. At this hour UTC is already on the next Mountain calendar day. Do not add another day. Capture the date once and keep it for the entire batch and any retries.
+- For example, the Tuesday, December 15, 2026 evening run in Denver is Wednesday, December 16 at 04:30 UTC. Generate Wednesday’s batch for `2026-12-16`.
+- Use that target date for duplicate checks, weekday references, all five frontmatter dates, the image filename and path, coverage rows and commit message. Replace YYYY-MM-DD with the target date and SLUG with the actual slug.
+- The site filters posts by Denver date at build time. An evening push prepares the next day’s files. A separate build after midnight Mountain time is needed to publish them. Leave deployment to the hosting workflow.
 
 ## 1. Check what’s already here
 
 - Start from an up-to-date checkout of `origin/master`. Check `git status -sb` and fast-forward with `git pull --ff-only origin master` on `master`. Leave unrelated changes alone. Do not push unrelated local commits.
 - Read all Markdown frontmatter in `src/content/posts/` and the history in `content/covered.md`. If the history is missing, scan the posts anyway. Recreate the table shown below from existing posts before adding new ones.
-- Count today’s posts by their frontmatter date. If the day is complete and recorded on GitHub, stop without another commit. If only the push is pending, verify the existing commit and retry the push. If it’s partial, preserve existing work and fill only the missing slots. If files are already present but unrecorded, finish the coverage table. Never overwrite an existing post or image.
+- Count posts whose frontmatter date matches the target date. If the day is complete and recorded on GitHub, stop without another commit. If only the push is pending, verify the existing commit and retry the push. If it’s partial, preserve existing work and fill only the missing slots. If files are already present but unrecorded, finish the coverage table. Never overwrite an existing post or image.
 - Pick five distinct titles and algorithm names that have never been used, including earlier posts and retired entries. Check common aliases too. Calling binary search “half-interval search” still counts as a repeat.
 - Vary the situations across cooking, deliveries, games, home repairs, budgeting, school, music, travel and other everyday activities. Pick a short, playful daily title such as “The Pasta Protocols” that fits the day’s stories.
 
@@ -75,6 +83,6 @@ Append one row per new post to `content/covered.md`. Copy the exact date, title 
 
 Review the five posts and the image. Stage only the day’s five Markdown files, its PNG and `content/covered.md` by exact path. Review `git diff --cached --stat` and `git diff --cached --check`. Keep unrelated changes out of the commit. If the day is incomplete, report what is missing and stop before committing.
 
-Commit with the exact message `Add algorithms for YYYY-MM-DD` using the real date. Run `git push origin master`. If the push is rejected, report the error and preserve the commit. Never force-push.
+Commit with the exact message `Add algorithms for YYYY-MM-DD` using the target date. Run `git push origin master`. If the push is rejected, report the error and preserve the commit. Never force-push.
 
 The hosting build handles validation. Report the daily title, five post titles, any untested code, commit hash and push result.
