@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { ArrowRight, Star } from "@lucide/astro";
+import { postUrl } from "../lib/archive";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+  heading?: "h2" | "h3";
+}
+
+const { posts, heading: Heading = "h3" } = Astro.props;
+const feature = posts.find((p) => p.data.featured);
+const bonuses = posts.filter((p) => !p.data.featured);
+---
+
+<div class="grid">
+  {feature && (
+    <a class="card feature" href={postUrl(feature.id)}>
+      <img
+        src={feature.data.image}
+        alt=""
+        width="1440"
+        height="600"
+      />
+      <span class="badge">
+        <Star size={13} fill="currentColor" /> Featured
+      </span>
+      <div class="summary">
+        <span class="algorithm">{feature.data.algorithm}</span>
+        <Heading class="card-title">{feature.data.title}</Heading>
+        <p>{feature.data.description}</p>
+        <strong>
+          Read algorithm <ArrowRight size={17} />
+        </strong>
+      </div>
+    </a>
+  )}
+  <div class="bonuses">
+    {bonuses.map(({ id, data }) => (
+      <a class="card bonus" href={postUrl(id)}>
+        <span class="icon" aria-hidden="true">
+          {data.icon}
+        </span>
+        <div>
+          <span class="algorithm">{data.algorithm}</span>
+          <Heading class="card-title">{data.title}</Heading>
+        </div>
+        <ArrowRight size={19} />
+      </a>
+    ))}
+  </div>
+</div>

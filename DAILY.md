@@ -13,7 +13,7 @@ Generate the next day’s Slopgorithms posts and push the completed batch to Git
 ## 1. Check what’s already here
 
 - Start from an up-to-date checkout of `origin/master`. Check `git status -sb` and fast-forward with `git pull --ff-only origin master` on `master`. Leave unrelated changes alone. Do not push unrelated local commits.
-- Read all Markdown frontmatter in `src/content/posts/` and the history in `content/covered.md`. Read Published and Previously covered elsewhere, including dates, types, aliases and scenarios. If the file is missing, restore it from Git history so external topics are preserved.
+- Read Markdown frontmatter across all dated folders in `src/content/posts/` and the history in `content/covered.md`. Read Published and Previously covered elsewhere, including dates, types, aliases and scenarios. If the file is missing, restore it from Git history so external topics are preserved.
 - Count posts whose frontmatter date matches the target date. If the day is complete and recorded on GitHub, stop without another commit. If only the push is pending, verify the existing commit and retry the push. If it’s partial, preserve existing work and fill only the missing slots. If files are already present but unrecorded, finish the coverage table. Never overwrite an existing post or image.
 - Prefer algorithms that are new to the archive. Always choose five different algorithms and fresh titles. Never reuse a title or pair the same algorithm with the same real-world problem, even after a long break.
 - Combine each algorithm’s history across both tables and all aliases. Count UTC calendar days since the last appearance. Wait **90 days after a bonus or unknown entry** and **180 days after a feature**. The previous entry determines the wait. The exact 90th or 180th day is eligible. Check future rows too so the new post doesn't invalidate a scheduled one.
@@ -23,7 +23,9 @@ Generate the next day’s Slopgorithms posts and push the completed batch to Git
 
 ## 2. Write one feature and four bonuses
 
-Save each post as `src/content/posts/SLUG.md`. Use a unique, lowercase, hyphenated slug without a date prefix. The filename becomes the URL. Keep the tone fun and lighthearted. Write like a developer explaining something interesting to a friend over coffee. Use everyday language and occasional dry humor. Skip textbook introductions, forced nerd jokes, jargon and corporate language. Get readers curious about the problem before naming the technique.
+Create the target folder and save each post as `src/content/posts/YYYY-MM-DD/SLUG.md`. The folder name must exactly match the UTC frontmatter date. Use a lowercase hyphenated slug without a date prefix. Slugs must be unique within the day and may repeat across dates. Title and scenario rules still apply. The site generates `/posts/YYYY-MM-DD/` automatically. Do not add an archive file.
+
+Keep the tone fun and lighthearted. Write like a developer explaining something interesting to a friend over coffee. Use everyday language and occasional dry humor. Skip textbook introductions, forced nerd jokes, jargon and corporate language. Get readers curious about the problem before naming the technique.
 
 - Open with a specific situation, a decision and a reason the outcome matters. Let the title describe the problem. Put the standard algorithm name in its own field. Read all five titles together and vary their openings and rhythm. Avoid repeating formulas like “Find the…” across the batch.
 - In every post, give a concrete input, walk through the steps and show the exact expected output. Explain each step in plain words before using technical terms. Show what happens in at least one tricky case. Explain costs in terms of how much work or memory grows as the input gets bigger.

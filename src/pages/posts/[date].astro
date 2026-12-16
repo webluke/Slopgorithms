@@ -1,0 +1,55 @@
+---
+import Base from "../../layouts/Base.astro";
+import DayGrid from "../../components/DayGrid.astro";
+import { archive, dayUrl, format, monday, url } from "../../lib/archive";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "@lucide/astro";
+
+export async function getStaticPaths() {
+  const { byDay, weeks } = await archive();
+  const dates = [...byDay.keys()]; // Newest first, skipping unpublished dates.
+  return dates.map((date, i) => {
+    const week = monday(new Date(date));
+    return {
+      params: { date },
+      props: {
+        posts: byDay.get(date)!,
+        previous: dates[i + 1],
+        next: dates[i - 1],
+        weekLink: (week === weeks[0] ? "/" : url(week)) + "#" + date,
+      },
+    };
+  });
+}
+
+const { posts, previous, next, weekLink } = Astro.props;
+const { date, dailyTitle, image } = posts[0].data;
+const label = format(date, { dateStyle: "full" });
+const title = dailyTitle ?? "Daily Algorithms";
+---
+
+<Base title={title + " · " + label} image={image}
+  description={label + " — " + posts.map(p => p.data.title).join(", ")}>
+  <div class="intro">
+    <div>
+      <a class="back" href={weekLink}><ArrowLeft size={16} /> Back to week</a>
+      <h1>{title}<span class="cursor"></span></h1>
+      <p><time datetime={Astro.params.date}>{label}</time></p>
+    </div>
+    <nav class="pager" aria-label="Browse days">
+      <a href={previous ? dayUrl(previous) : undefined} aria-disabled={!previous}>
+        <ChevronLeft size={18} /> Previous day
+      </a>
+      <a href={next ? dayUrl(next) : undefined} aria-disabled={!next}>
+        Next day <ChevronRight size={18} />
+      </a>
+    </nav>
+  </div>
+  <DayGrid posts={posts} heading="h2" />
+</Base>
+
+<style>
+  .back { margin-bottom: 16px; }
+  .pager a { flex: 1; white-space: nowrap; }
+  .pager a + a { border-left: 1px solid var(--line); }
+  .pager [aria-disabled="true"] { color: var(--muted); }
+</style>

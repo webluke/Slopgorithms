@@ -28,9 +28,9 @@ The site is fully static. The production origin supplies canonical URLs, social 
 
 Give your publishing bot [DAILY.md](DAILY.md) as its instructions. [Coverage history](content/covered.md) tracks previously used titles and algorithms outside the published collection.
 
-Add five files to `src/content/posts/`. The filename becomes the permanent URL, so use a short, unique kebab-case slug. Copy `shortest-route-home.md` for a feature and `busiest-pizza-hour.md` for a bonus. Give them the same date. Set `dailyTitle` on the feature only. Save its 1440 × 600 PNG as `public/images/YYYY-MM-DD-slug.png` and reference it as `/images/YYYY-MM-DD-slug.png`. Give each bonus one emoji.
+Add five Markdown files to `src/content/posts/YYYY-MM-DD/`. Match the folder to the frontmatter date. Use a short kebab-case filename unique within that day. Copy `shortest-route-home.md` for a feature and `busiest-pizza-hour.md` for a bonus. Give them the same date. Set `dailyTitle` on the feature only. Save its 1440 × 600 PNG as `public/images/YYYY-MM-DD-slug.png` and reference it as `/images/YYYY-MM-DD-slug.png`. Give each bonus one emoji.
 
-The bot adds five matching rows to the Published table in `content/covered.md`, commits the seven files and pushes to `master`. It needs no Node.js installation. Once Cloudflare Pages is connected to GitHub, each push runs the configured build.
+The bot adds five matching rows to the Published table in `content/covered.md`, commits the seven files and pushes to `master`. It needs no Node.js installation. Cloudflare Workers Builds runs the configured build on push.
 
 ### Returning algorithms
 
@@ -71,7 +71,7 @@ Discuss complexity, tradeoffs and edge cases.
 
 Section 3 is generated before the heading starting with `4.`. Include C# in every daily post. Use `vb` for Visual Basic .NET. The selector uses `csharp`, `cpp`, `java`, `kotlin`, `typescript`, `python`, `swift`, `go`, `vb`, `rust` in that order and selects the first available language.
 
-Each post automatically lists every post with the same date, featured first. No manual links are needed.
+Daily titles link to `/posts/YYYY-MM-DD/`, with the same five cards and links to the previous and next published days. Articles live at `/posts/YYYY-MM-DD/slug/`. A slug can be reused on another day. Each article links back to the day and lists all five posts, featured first.
 
 The build includes posts dated on or before the current UTC date. The bot's 04:30 UTC batch goes live when its deployment completes, around midnight Eastern. Posts committed ahead of their UTC date need a build on or after that date. The homepage shows the latest published Monday–Sunday week, newest day first. Older populated weeks use `/week/YYYY-MM-DD/` with the Monday date. The week controls skip empty weeks. The Today badge uses the UTC date when the page loads. RSS is at `/rss.xml`.
 

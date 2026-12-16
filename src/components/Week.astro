@@ -1,26 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
-import { archive, monday, add, iso, format, url } from "../lib/archive";
+import DayGrid from "./DayGrid.astro";
+import { archive, dayUrl, add, iso, format, url } from "../lib/archive";
 import {
-  ArrowRight,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
-  Star,
   Terminal,
 } from "@lucide/astro";
 interface Props {
   week: string;
 }
 const { week } = Astro.props;
-const { posts, weeks } = await archive();
+const { byDay, weeks } = await archive();
 const index = weeks.indexOf(week);
 const older = weeks[index + 1],
   newer = weeks[index - 1];
 const days = Array.from({ length: 7 }, (_, i) => add(new Date(week), i));
-const entries = posts.filter((p) => monday(p.data.date) === week);
-const byDay = (day: Date) =>
-  entries.filter((p) => iso(p.data.date) === iso(day));
 const range =
   format(days[0], { month: "short", day: "numeric" }) +
   " – " +
@@ -60,61 +56,23 @@ const range =
     .slice()
     .reverse()
     .map((day) => {
-      const daily = byDay(day);
+      const daily = byDay.get(iso(day));
+      if (!daily) return null;
       const feature = daily.find((p) => p.data.featured);
-      const bonuses = daily.filter((p) => !p.data.featured);
       return (
-        daily.length > 0 && (
-          <section id={iso(day)}>
-            <h2 class="divider">
-              <Terminal size={21} />
-              <span class="day-heading">
-                {feature && <span>{feature.data.dailyTitle}</span>}
-                <time datetime={iso(day)}>
-                  {format(day, { weekday: "long", month: "long", day: "numeric" })}
-                </time>
-              </span>
-              <small hidden>Today</small>
-            </h2>
-            <div class="grid">
-              {feature && (
-                <a class="card feature" href={"/posts/" + feature.id + "/"}>
-                  <img
-                    src={feature.data.image}
-                    alt=""
-                    width="1440"
-                    height="600"
-                  />
-                  <span class="badge">
-                    <Star size={13} fill="currentColor" /> Featured
-                  </span>
-                  <div class="summary">
-                    <span class="algorithm">{feature.data.algorithm}</span>
-                    <h3>{feature.data.title}</h3>
-                    <p>{feature.data.description}</p>
-                    <strong>
-                      Read algorithm <ArrowRight size={17} />
-                    </strong>
-                  </div>
-                </a>
-              )}
-              <div class="bonuses">
-                {bonuses.map(({ id, data }) => (
-                  <a class="card bonus" href={"/posts/" + id + "/"}>
-                    <span class="icon" aria-hidden="true">
-                      {data.icon}
-                    </span>
-                    <div>
-                      <span class="algorithm">{data.algorithm}</span>
-                      <h3>{data.title}</h3>
-                    </div>
-                    <ArrowRight size={19} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </section>
-        )
+        <section id={iso(day)}>
+          <h2 class="divider">
+            <Terminal size={21} />
+            <span class="day-heading">
+              {feature && <a href={dayUrl(iso(day))}>{feature.data.dailyTitle}</a>}
+              <time datetime={iso(day)}>
+                {format(day, { weekday: "long", month: "long", day: "numeric" })}
+              </time>
+            </span>
+            <small hidden>Today</small>
+          </h2>
+          <DayGrid posts={daily} />
+        </section>
       );
     })}
   <h2 class="divider strip-title">
@@ -124,8 +82,8 @@ const range =
   <nav class="days" aria-label="Days this week">
     {days.map((day) => (
       <a
-        href={byDay(day).length ? "#" + iso(day) : undefined}
-        aria-disabled={!byDay(day).length}
+        href={byDay.has(iso(day)) ? "#" + iso(day) : undefined}
+        aria-disabled={!byDay.has(iso(day))}
       >
         {format(day, { weekday: "short" })} <b>{day.getUTCDate()}</b>
       </a>

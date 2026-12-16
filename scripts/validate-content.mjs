@@ -20,7 +20,7 @@ async function main() {
   const days = new Map();
   const files = new Set();
 
-  for (const file of (await readdir(folder)).sort()) {
+  for (const file of (await readdir(folder, { recursive: true })).sort()) {
     if (!file.endsWith(".md")) continue;
     const text = (await readFile(folder + "/" + file, "utf8")).replaceAll("\r\n", "\n");
     const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
@@ -32,12 +32,15 @@ async function main() {
       throw new Error(`${file}: ${error.message}`);
     }
     check(post && typeof post === "object", `${file}: empty frontmatter`);
+    const parts = file.split(/[\\/]/);
+    check(parts.length === 2 && parts[0] === post.date,
+      `${file}: expected YYYY-MM-DD/slug.md with folder date matching ${post.date}`);
     const row = matchPost(post, file);
     check(!files.has(row), `${file}: duplicate post`);
     files.add(row);
     const date = post.date;
 
-    const slug = file.slice(0, -3);
+    const slug = parts[1].slice(0, -3);
     check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug), `${file}: use a kebab-case slug`);
     check(post.code?.csharp?.trim(), `${file}: missing C#`);
     const sections = match[2].replaceAll("’", "'").split(/(?=^## )/m).filter(s => s.trim());

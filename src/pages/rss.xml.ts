@@ -1,6 +1,6 @@
 import rss from "@astrojs/rss";
 import type { APIRoute } from "astro";
-import { archive } from "../lib/archive";
+import { archive, postUrl } from "../lib/archive";
 
 export const GET: APIRoute = async ({ site }) => {
   const { posts } = await archive();
@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
       title: data.title,
       pubDate: data.date,
       description: data.description,
-      link: "/posts/" + id + "/",
+      link: postUrl(id),
     })),
   });
 };

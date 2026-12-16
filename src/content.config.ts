@@ -4,7 +4,11 @@ import { z } from "astro/zod";
 import { keys } from "./lib/languages";
 
 const posts = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/posts" }),
+  loader: glob({
+    pattern: "*/*.md",
+    base: "./src/content/posts",
+    generateId: ({ entry }) => entry.replaceAll("\\", "/").slice(0, -3),
+  }),
   schema: z
     .object({
       title: z.string().trim().min(1),
