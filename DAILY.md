@@ -1,12 +1,12 @@
 # Daily Slopgorithms publishing instructions
 
-Generate today’s Slopgorithms posts and commit the completed day locally. Work from the repository root. Use the calendar date in America/Denver throughout the run. Replace YYYY-MM-DD and SLUG in all examples with the actual values.
+Generate today’s Slopgorithms posts and push the completed day to GitHub on `master`. Do not run npm, install dependencies, build or deploy the site, or modify application code or configuration. Work from the repository root. Use the calendar date in America/Denver throughout the run. Replace YYYY-MM-DD and SLUG in all examples with the actual values.
 
 ## 1. Check what’s already here
 
-- Run `git status --short`. Leave unrelated changes alone. On a fresh checkout, install dependencies with `npm ci` using Node 24.
-- Read all Markdown frontmatter in `src/content/posts/` and the history in `content/covered.md`. If the history is missing, scan the posts anyway. The append command below creates it from the collection.
-- Count today’s posts by their frontmatter date. If the day is complete and recorded, skip it. If it’s partial, preserve existing work and fill only the missing slots. If files are already present but unrecorded, finish validation and coverage. Never overwrite an existing post or image.
+- Start from an up-to-date checkout of `origin/master`. Check `git status -sb` and fast-forward with `git pull --ff-only origin master` on `master`. Leave unrelated changes alone. Do not push unrelated local commits.
+- Read all Markdown frontmatter in `src/content/posts/` and the history in `content/covered.md`. If the history is missing, scan the posts anyway. Recreate the table shown below from existing posts before adding new ones.
+- Count today’s posts by their frontmatter date. If the day is complete and recorded on GitHub, stop without another commit. If only the push is pending, verify the existing commit and retry the push. If it’s partial, preserve existing work and fill only the missing slots. If files are already present but unrecorded, finish the coverage table. Never overwrite an existing post or image.
 - Pick five distinct titles and algorithm names that have never been used, including earlier posts and retired entries. Check common aliases too. Calling binary search “half-interval search” still counts as a repeat.
 - Vary the situations across cooking, deliveries, games, home repairs, budgeting, school, music, travel and other everyday activities. Pick a short, playful daily title such as “The Pasta Protocols” that fits the day’s stories.
 
@@ -63,19 +63,18 @@ Write a short prompt based on the featured story. Replace the bracketed scene wi
 - Generate the image and inspect it. If necessary, crop around the subject and resize without stretching. Use nearest-neighbor scaling for crisp pixel art. Export a **1440 × 600 px PNG**. Aim for under 300 KB where quality allows.
 - Save it as `public/images/YYYY-MM-DD-SLUG.png`, matching the feature’s filename stem. The frontmatter path starts with `/images/`. Keep the prompt out of the post. If image generation fails, report the missing asset and leave the day uncommitted.
 
-## 4. Check and commit
+## 4. Record the day and push
 
-Run the following from the repository root. Stop on errors, fix the cause and rerun the checks.
+Append one row per new post to `content/covered.md`. Copy the exact date, title and algorithm from frontmatter, preserving punctuation. Avoid vertical bars in titles and algorithm names. Keep historical rows and skip rows already present. The table uses this format (include the header only once).
 
-```sh
-npm run check
-npm run build
-npm run daily -- YYYY-MM-DD --append
-npm run daily -- YYYY-MM-DD
+```md
+| Date | Title | Algorithm |
+| --- | --- | --- |
+| YYYY-MM-DD | Story title | Standard algorithm name |
 ```
 
-The append command checks the batch before adding missing rows to `content/covered.md`. Reruns skip matching rows. The final command verifies coverage without writing. Review the generated day, code examples, daily title and illustration.
+Review the five posts and the image. Stage only the day’s five Markdown files, its PNG and `content/covered.md` by exact path. Review `git diff --cached --stat` and `git diff --cached --check`. Keep unrelated changes out of the commit. If the day is incomplete, report what is missing and stop before committing.
 
-Stage only this day’s five Markdown files, the feature PNG and `content/covered.md` using their exact paths. Inspect `git diff --cached --stat` and `git diff --cached --check`. Leave unrelated staged work untouched. Commit only the intended files with the exact message `Add algorithms for YYYY-MM-DD`. Do not push or deploy unless separately instructed.
+Commit with the exact message `Add algorithms for YYYY-MM-DD` using the real date. Run `git push origin master`. If the push is rejected, report the error and preserve the commit. Never force-push.
 
-Report the daily title, five post titles, checks run, any untested code and the commit hash. If the day was already complete, report that and stop without an empty commit.
+The hosting build handles validation. Report the daily title, five post titles, any untested code, commit hash and push result.

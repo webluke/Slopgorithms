@@ -17,6 +17,7 @@ Run `npm run check` for Astro and TypeScript diagnostics, `npm run build` to gen
 
 - Build command: npm run build
 - Output directory: dist
+- Production branch: `master`
 - Root directory: repository root
 - Environment variable: `NODE_VERSION=24`
 - The production origin defaults to `https://slopgorithms.com`. Set `SITE_URL` only to override it.
@@ -29,7 +30,9 @@ Give your publishing bot [DAILY.md](DAILY.md) as its instructions. [Coverage his
 
 Add five files to `src/content/posts/`. The filename becomes the permanent URL, so use a short, unique kebab-case slug. Copy `shortest-route-home.md` for a feature and `busiest-pizza-hour.md` for a bonus. Give them the same date. Set `dailyTitle` on the feature only. Save its 1440 × 600 PNG as `public/images/YYYY-MM-DD-slug.png` and reference it as `/images/YYYY-MM-DD-slug.png`. Give each bonus one emoji.
 
-Run `npm run check` and `npm run build`, then `npm run daily -- YYYY-MM-DD --append` to validate and register the day. Omit `--append` for a read-only check. Omitting the date selects today in Denver.
+The bot appends five matching rows to `content/covered.md`, commits the seven files and pushes to `master`. It needs no Node.js installation. Once Cloudflare Pages is connected to GitHub, each push runs the configured build.
+
+The build checks every date represented in the posts, including scheduled days. It checks coverage, duplicates, the daily mix, section headings, C# blocks and featured images before running Astro diagnostics and generating the site. It never writes to the coverage file. Days with no posts require no entries. Developers can run `npm run validate` for the content checks alone.
 
 ```md
 ---

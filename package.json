@@ -4,10 +4,10 @@
   "description": "Daily algorithms explained in seven languages",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run validate && astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "daily": "node scripts/daily.mjs"
+    "validate": "node scripts/validate-content.mjs"
   },
   "type": "module",
   "dependencies": {

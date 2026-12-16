@@ -1,6 +1,6 @@
 # Covered algorithms
 
-Keep past entries even if a post is retired. Run `npm run daily -- YYYY-MM-DD --append` to record a complete day.
+Append one row per post using the exact frontmatter values. Keep past entries even if a post is retired.
 
 | Date | Title | Algorithm |
 | --- | --- | --- |

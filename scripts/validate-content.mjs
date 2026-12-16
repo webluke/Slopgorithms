@@ -1,16 +1,9 @@
-import { appendFile, mkdir, readFile, readdir, stat } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import { parse } from "yaml";
 import sharp from "sharp";
 
 const folder = "src/content/posts";
 const ledger = "content/covered.md";
-const today = new Intl.DateTimeFormat("sv-SE", {
-  timeZone: "America/Denver",
-}).format(new Date());
-const args = process.argv.slice(2);
-const append = args.includes("--append");
-const date = args.find((arg) => arg !== "--append") ?? today;
-
 function check(ok, message) {
   if (!ok) throw new Error(message);
 }
@@ -18,13 +11,6 @@ function check(ok, message) {
 const normalize = (value) =>
   value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}+#]/gu, "");
 
-const header = `# Covered algorithms
-
-Keep past entries even if a post is retired. Run \`npm run daily -- YYYY-MM-DD --append\` to record a complete day.
-
-| Date | Title | Algorithm |
-| --- | --- | --- |
-`;
 const headings = [
   "## 1. The real-world problem",
   "## 2. How the algorithm works",
@@ -32,19 +18,17 @@ const headings = [
 ];
 
 async function main() {
-  check(/^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    !isNaN(Date.parse(date)) && new Date(date).toISOString().startsWith(date),
-    "Use YYYY-MM-DD for the date.");
-  const history = await readFile(ledger, "utf8").catch((error) => {
-    if (error.code === "ENOENT") return "";
-    throw error;
-  });
+  const history = await readFile(ledger, "utf8");
+  const days = new Map();
   const titles = new Map();
   const algorithms = new Map();
   const recorded = new Set();
   const files = new Set();
 
   function register(day, title, algorithm, source) {
+    check(typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+      !isNaN(Date.parse(day)) && new Date(day).toISOString().startsWith(day),
+      `${source}: expected a valid YYYY-MM-DD date, got ${day}`);
     const row = `| ${day} | ${title} | ${algorithm} |`;
     for (const [label, value, index] of [
       ["title", title, titles], ["algorithm", algorithm, algorithms],
@@ -68,19 +52,23 @@ async function main() {
     recorded.add(row);
   }
 
-  const daily = [];
-  const missing = [];
   for (const file of (await readdir(folder)).sort()) {
     if (!file.endsWith(".md")) continue;
     const text = (await readFile(folder + "/" + file, "utf8")).replaceAll("\r\n", "\n");
     const match = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
     check(match, `${file}: missing YAML frontmatter`);
-    const post = parse(match[1]);
+    let post;
+    try {
+      post = parse(match[1]);
+    } catch (error) {
+      throw new Error(`${file}: ${error.message}`);
+    }
+    check(post && typeof post === "object", `${file}: empty frontmatter`);
     const row = register(post.date, post.title, post.algorithm, file);
     check(!files.has(row), `${file}: duplicate post`);
     files.add(row);
-    if (!recorded.has(row)) missing.push({ day: post.date, row });
-    if (post.date !== date) continue;
+    check(recorded.has(row), `${file}: missing entry in ${ledger}: ${row}`);
+    const date = post.date;
 
     const slug = file.slice(0, -3);
     check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug), `${file}: use a kebab-case slug`);
@@ -102,21 +90,18 @@ async function main() {
       check(post.featured === false && post.icon?.trim() && !("image" in post) && !("dailyTitle" in post),
         `${file}: bonuses need featured: false and an icon, no image or dailyTitle`);
     }
-    daily.push(post);
+    const counts = days.get(date) ?? { features: 0, bonuses: 0 };
+    if (post.featured) counts.features++;
+    else counts.bonuses++;
+    days.set(date, counts);
   }
 
-  check(daily.length === 5 && daily.filter(p => p.featured).length === 1,
-    `${date}: expected one feature and four bonuses. Found ${daily.length} posts.`);
-  const pending = missing.filter(({day}) => !history || day === date);
-  if (pending.length && append) {
-    await mkdir("content", { recursive: true });
-    const prefix = !history ? header : history.endsWith("\n") ? "" : "\n";
-    await appendFile(ledger, prefix + pending.map(({row}) => row + "\n").join(""));
-    console.log(`Recorded ${pending.length} entries in ${ledger}.`);
-  } else {
-    check(!pending.length, `Missing coverage. Run npm run daily -- ${date} --append`);
+  check(days.size > 0, `No posts found in ${folder}`);
+  for (const [date, { features, bonuses }] of days) {
+    check(features === 1 && bonuses === 4,
+      `${date}: expected one feature and four bonuses, found ${features} featured and ${bonuses} bonus posts.`);
   }
-  console.log(`${date}: verified one feature and four bonuses.`);
+  console.log(`Validated ${files.size} posts across ${days.size} publication date(s).`);
 }
 
 main().catch((error) => {
