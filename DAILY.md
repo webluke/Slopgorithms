@@ -1,6 +1,6 @@
 # Daily Slopgorithms publishing instructions
 
-Generate the next day’s Slopgorithms posts and push the completed batch to GitHub on `master`. Do not run npm, install dependencies, build or deploy the site, or modify application code or configuration. Work from the repository root.
+Generate the next day’s Slopgorithms posts and one X draft for the featured article. Push the completed batch to GitHub on `master`. Social publishing requires separate approval. Do not run npm, install dependencies, build or deploy the site, or modify application code or configuration. Work from the repository root.
 
 ## Nightly schedule and target date
 
@@ -20,7 +20,7 @@ Generate the next day’s Slopgorithms posts and push the completed batch to Git
 
 - Start from an up-to-date checkout of `origin/master`. Check `git status -sb` and fast-forward with `git pull --ff-only origin master` on `master`. Leave unrelated changes alone. Do not push unrelated local commits.
 - Read Markdown frontmatter across all dated folders in `src/content/posts/` and the history in `content/covered.md`. Read Published and Previously covered elsewhere, including dates, types, aliases and scenarios. If the file is missing, restore it from Git history so external topics are preserved.
-- Count posts whose frontmatter date matches the target date. If all five posts, the PNG and both credit histories are complete on GitHub, stop without another commit. If only the push is pending, verify the existing commit and retry the push. If it’s partial, preserve existing work and fill only the missing slots. If files are already present but unrecorded, finish both credit histories. Never overwrite an existing post or image.
+- Count posts whose frontmatter date matches the target date. If all five posts, the PNG, both credit histories and the social draft are complete on GitHub, return the saved draft for review without another commit. If only the push is pending, verify the existing commit and retry the push. For a partial batch, fill only the missing slots. If only the draft is missing, use the existing feature and image. Preserve existing posts, artwork and edits to drafts.
 - Prefer algorithms that are new to the archive. Always choose five different algorithms and fresh titles. Never reuse a title or pair the same algorithm with the same real-world problem, even after a long break.
 - Combine each algorithm’s history across both tables and all aliases. Count UTC calendar days since the last appearance. Wait **90 days after a bonus or unknown entry** and **180 days after a feature**. The previous entry determines the wait. The exact 90th or 180th day is eligible. Check future rows too so the new post doesn't invalidate a scheduled one.
 - Revisit a topic only when a different application teaches something worthwhile. After a commute story, try using Dijkstra’s algorithm to route packages through a warehouse. Explore a new representation, optimization or tradeoff. Changing character names or swapping one food for another doesn't count.
@@ -85,7 +85,29 @@ Check recent feature images and vary the setting, subject, camera angle and comp
 - Generate the image and inspect it. If necessary, crop around the subject and resize without stretching. Use nearest-neighbor scaling for crisp pixel art. Export a **1440 × 600 px PNG**. Aim for under 300 KB where quality allows.
 - Save it as `public/images/YYYY-MM-DD-SLUG.png`, matching the feature’s filename stem. The frontmatter path starts with `/images/`. Keep the prompt out of the post. If image generation fails, report the missing asset and leave the day uncommitted.
 
-## 4. Record the day and push
+## 4. Draft one post for X
+
+Read the target day’s `featured: true` article and inspect its illustration. Save one draft in `content/social/YYYY-MM-DD.md` using the target date. Create the folder as needed. Keep drafts outside the Astro post collection.
+
+- Write in the Slopgorithms voice. Open with a surprising detail, a relatable question or a tiny puzzle from the story. Give readers one useful insight and name the algorithm. Use the article’s actual numbers and facts.
+- Keep it conversational. Vary the opening across days. Skip generic announcements, language counts and hype. Use at most two relevant hashtags and an emoji only if it adds something.
+- Keep the complete post within X’s 280-character limit, including the link, line breaks and hashtags. Aim for fewer than 220 characters before the link. Use the featured article’s filename stem for SLUG in both the URL and `utm_content`.
+- Use the format below. Only the text under **Post** goes into the X composer. Copy the feature’s image path with `public` prepended. Describe the actual illustration in one short sentence for the attachment’s alt text.
+
+```md
+## Post
+
+HOOK AND TAKEAWAY
+
+https://slopgorithms.com/posts/YYYY-MM-DD/SLUG/?utm_source=x&utm_medium=social&utm_campaign=daily_algorithm&utm_content=SLUG
+
+## Attachment
+
+Image: public/images/YYYY-MM-DD-SLUG.png
+Alt text: DESCRIPTION
+```
+
+## 5. Record the day and push
 
 Append new rows to **Published** in `content/covered.md`, above **Previously covered elsewhere**. Keep all historical entries and skip existing rows. Copy the exact date, title, algorithm, createdAt, generatedBy and model from frontmatter. Use `feature` for `featured: true` and `bonus` for `featured: false`. Type and Scenario belong only in the table.
 
@@ -108,8 +130,8 @@ Append one row to `content/images.md` for the feature. Use the publication date 
 | YYYY-MM-DD | /images/YYYY-MM-DD-SLUG.png | IMAGE_TIMESTAMP | IMAGE_TOOL | IMAGE_MODEL |
 ```
 
-Review the five posts and the image. Stage only the day’s five Markdown files, its PNG, `content/covered.md` and `content/images.md` by exact path. Review `git diff --cached --stat` and `git diff --cached --check`. Keep unrelated changes out of the commit. If the day is incomplete, report what is missing and stop before committing.
+Review the five posts, image and social draft. Stage only the day’s five article files, its PNG, `content/covered.md`, `content/images.md` and `content/social/YYYY-MM-DD.md` by exact path. Review `git diff --cached --stat` and `git diff --cached --check`. Keep unrelated changes out of the commit. If the day is incomplete, report what is missing and stop before committing.
 
 Commit with the exact message `Add algorithms for YYYY-MM-DD` using the target date. Run `git push origin master`. If the push is rejected, report the error and preserve the commit. Never force-push.
 
-The hosting build handles validation. Report the daily title, five post titles, any untested code, commit hash and push result.
+The hosting build handles validation. Report the daily title, five post titles, any untested code, commit hash and push result. Show the saved X copy, image and alt text separately for review. Check that the article URL loads the intended feature before recommending it for posting. If deployment is pending or you cannot verify the link, flag that in the report. Never schedule or send a post to X without explicit approval for that draft.

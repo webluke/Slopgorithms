@@ -34,7 +34,7 @@ Give your publishing bot [DAILY.md](DAILY.md) as its instructions. [Coverage his
 
 Add five Markdown files to `src/content/posts/YYYY-MM-DD/`. Match the folder to the frontmatter date. Use a short kebab-case filename unique within that day. Copy `shortest-route-home.md` for a feature and `busiest-pizza-hour.md` for a bonus. Give them the same date. Set `dailyTitle` on the feature only. Save its 1440 × 600 PNG as `public/images/YYYY-MM-DD-slug.png` and reference it as `/images/YYYY-MM-DD-slug.png`. Give each bonus one emoji.
 
-The bot adds five matching rows to the Published table in `content/covered.md` and one to [image history](content/images.md), commits the eight files and pushes to `master`. It needs no Node.js installation. Cloudflare Workers Builds runs the configured build on push.
+The bot adds five matching rows to the Published table in `content/covered.md` and one to [image history](content/images.md), saves the daily X draft in `content/social/YYYY-MM-DD.md`, commits the nine files and pushes to `master`. Each draft includes a tracked article URL, image path and alt text for manual approval. It needs no Node.js installation. Cloudflare Workers Builds runs the configured build on push.
 
 ### Generation credits
 
