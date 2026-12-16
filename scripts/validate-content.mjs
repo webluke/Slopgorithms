@@ -16,7 +16,7 @@ const headings = [
 ];
 
 async function main() {
-  const matchPost = readCoverage(await readFile(ledger, "utf8"));
+  const { matchPost } = readCoverage(await readFile(ledger, "utf8"));
   const days = new Map();
   const files = new Set();
 

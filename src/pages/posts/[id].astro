@@ -3,11 +3,19 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Lesson from "../../components/Lesson.astro";
 import { archive, monday, url, iso, format } from "../../lib/archive";
+import history from "../../../content/covered.md?raw";
+import { readCoverage } from "../../../scripts/coverage.mjs";
 import { ArrowLeft, ArrowRight, CalendarDays, Star } from "@lucide/astro";
 export async function getStaticPaths() {
   const { posts, weeks } = await archive();
+  const { groupFor } = readCoverage(history);
+  const byAlgorithm = new Map<string, typeof posts>();
   const byDay = new Map<string, typeof posts>();
   for (const post of posts) {
+    const group = groupFor(post.data.algorithm);
+    const examples = byAlgorithm.get(group) ?? [];
+    examples.push(post);
+    byAlgorithm.set(group, examples);
     const day = iso(post.data.date);
     const entries = byDay.get(day) ?? [];
     if (post.data.featured) entries.unshift(post);
@@ -20,13 +28,15 @@ export async function getStaticPaths() {
       params: { id: post.id },
       props: {
         post,
+        related: byAlgorithm.get(groupFor(post.data.algorithm))!
+          .filter(other => other.id !== post.id),
         daily: byDay.get(iso(post.data.date))!,
         back: (weeks[0] === week ? "/" : url(week)) + "#" + iso(post.data.date),
       },
     };
   });
 }
-const { post, back, daily } = Astro.props;
+const { post, back, daily, related } = Astro.props;
 const { Content } = await render(post);
 const { data } = post;
 ---
@@ -46,6 +56,20 @@ const { data } = post;
       <Content />
     </Lesson>
   </article>
+  {related.length > 0 && (
+    <nav class="reading-list" aria-labelledby="related-heading">
+      <h2 class="divider" id="related-heading">More ways to use {data.algorithm}</h2>
+      {related.map(({ id, data: entry }) => (
+        <a href={"/posts/" + id + "/"}>
+          <span class="symbol" aria-hidden="true">
+            {entry.featured ? <Star size={18} fill="currentColor" /> : entry.icon}
+          </span>
+          <span>{entry.title}</span>
+          <ArrowRight size={17} />
+        </a>
+      ))}
+    </nav>
+  )}
   <nav class="reading-list" aria-labelledby="daily-heading">
     <h2 class="divider" id="daily-heading">
       <CalendarDays size={19} />
@@ -74,6 +98,9 @@ const { data } = post;
   .reading-list {
     max-width: 790px;
     margin: 0 auto;
+  }
+  .reading-list + .reading-list {
+    margin-top: 36px;
   }
   .reading-list a {
     display: grid;

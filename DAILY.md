@@ -13,9 +13,12 @@ Generate the next day’s Slopgorithms posts and push the completed batch to Git
 ## 1. Check what’s already here
 
 - Start from an up-to-date checkout of `origin/master`. Check `git status -sb` and fast-forward with `git pull --ff-only origin master` on `master`. Leave unrelated changes alone. Do not push unrelated local commits.
-- Read all Markdown frontmatter in `src/content/posts/` and the history in `content/covered.md`. Read both the published and retired tables, including aliases. If the file is missing, restore it from Git history so external topics are preserved.
+- Read all Markdown frontmatter in `src/content/posts/` and the history in `content/covered.md`. Read Published and Previously covered elsewhere, including dates, types, aliases and scenarios. If the file is missing, restore it from Git history so external topics are preserved.
 - Count posts whose frontmatter date matches the target date. If the day is complete and recorded on GitHub, stop without another commit. If only the push is pending, verify the existing commit and retry the push. If it’s partial, preserve existing work and fill only the missing slots. If files are already present but unrecorded, finish the coverage table. Never overwrite an existing post or image.
-- Pick five distinct titles and algorithm names that have never been used, including earlier posts and retired entries. Check common aliases too. Calling binary search “half-interval search” still counts as a repeat. A related technique can earn its own post if the reader learns a different decision or method. For example, Binary Search on Answer should teach how to test candidate solutions for feasibility.
+- Prefer algorithms that are new to the archive. Always choose five different algorithms and fresh titles. Never reuse a title or pair the same algorithm with the same real-world problem, even after a long break.
+- Combine each algorithm’s history across both tables and all aliases. Count UTC calendar days since the last appearance. Wait **90 days after a bonus or unknown entry** and **180 days after a feature**. The previous entry determines the wait. The exact 90th or 180th day is eligible. Check future rows too so the new post doesn't invalidate a scheduled one.
+- Revisit a topic only when a different application teaches something worthwhile. After a commute story, try using Dijkstra’s algorithm to route packages through a warehouse. Explore a new representation, optimization or tradeoff. Changing character names or swapping one food for another doesn't count.
+- Binary Search and Half-interval Search share a cooldown. Binary Search on Answer can stand on its own when the lesson teaches how to test candidate solutions for feasibility.
 - Choose five different settings. If one story is about pizza, save the bakery story for another day. Draw from cooking, deliveries, games, home repairs, budgeting, school, music, travel and other everyday activities. Pick a short, playful daily title such as “The Pasta Protocols” that fits the day’s stories.
 
 ## 2. Write one feature and four bonuses
@@ -73,16 +76,18 @@ Check recent feature images and vary the setting, subject, camera angle and comp
 
 ## 4. Record the day and push
 
-Append each new post to the **Published** table in `content/covered.md`, above the **Retired** heading. Copy the exact date, title and algorithm from frontmatter. Keep historical entries and skip rows already present. Leave the header in place.
+Append new rows to **Published** in `content/covered.md`, above **Previously covered elsewhere**. Keep all historical entries and skip existing rows. Copy the exact date, title and algorithm from frontmatter. Use `feature` for `featured: true` and `bonus` for `featured: false`. Type and Scenario belong only in the table.
 
 ```md
-| Date | Title | Algorithm | Aliases |
-| --- | --- | --- | --- |
-| YYYY-MM-DD | Story title | Standard algorithm name | Other name, Another name |
-| YYYY-MM-DD | Another story | Another algorithm | |
+| Date | Title | Algorithm | Aliases | Type | Scenario |
+| --- | --- | --- | --- | --- | --- |
+| YYYY-MM-DD | Story title | Standard algorithm name | Other name, Another name | feature | warehouse-routing |
+| YYYY-MM-DD | Another story | Another algorithm | | bonus | school-bus-capacity |
 ```
 
-List established equivalent names in the final cell, separated by commas. Leave it blank when there are none. Avoid vertical bars in all cells. Skip spelling variants that differ only by punctuation, spacing or case. Never list related techniques as synonyms. Check all proposed names and aliases against each other and both tables. The Retired table reserves topics covered outside this repo, including the pasta story. Leave it intact.
+- Use a short lowercase hyphenated scenario label for the actual problem. Check prior labels and stories. Never rename a repeated scenario to bypass validation.
+- List equivalent names separated by commas. Leave the cell empty if there are none. Reuse the established algorithm name where possible. The build connects aliases across the entire history, so avoid listing distinct techniques as aliases. Avoid vertical bars in all cells.
+- Leave the external history intact. The site automatically links published examples of the same algorithm.
 
 Review the five posts and the image. Stage only the day’s five Markdown files, its PNG and `content/covered.md` by exact path. Review `git diff --cached --stat` and `git diff --cached --check`. Keep unrelated changes out of the commit. If the day is incomplete, report what is missing and stop before committing.
 

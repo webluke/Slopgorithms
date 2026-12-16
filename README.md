@@ -32,7 +32,11 @@ Add five files to `src/content/posts/`. The filename becomes the permanent URL, 
 
 The bot adds five matching rows to the Published table in `content/covered.md`, commits the seven files and pushes to `master`. It needs no Node.js installation. Once Cloudflare Pages is connected to GitHub, each push runs the configured build.
 
-The validator checks algorithm names and comma-separated aliases against both tables, ignoring case, spacing and punctuation. Retired topics reserve names without requiring posts. Run `node --test scripts/coverage.test.mjs` to test these rules.
+### Returning algorithms
+
+Prefer new topics. Wait 90 UTC calendar days after a bonus or 180 after a feature before reusing an algorithm. The boundary day is eligible. Every appearance resets the clock. Titles and algorithm/scenario pairs remain unique permanently. A scenario is a stable label for a specific problem, such as `fastest-commute`. Editorial review catches similar stories with different labels.
+
+Both tables use Date, Title, Algorithm, Aliases, Type and Scenario. Type must match the post (`feature` or `bonus`). External stories can omit an unknown title and use `unknown` for a 90-day cooldown. They do not generate pages. Comma-separated aliases connect entries across both tables, even through other aliases. The site links related published examples automatically. Run `node --test scripts/coverage.test.mjs` to test eligibility rules.
 
 The build checks every date represented in the posts, including scheduled days. It checks coverage, duplicates, the daily mix, section headings, C# blocks and featured images before running Astro diagnostics and generating the site. It never writes to the coverage file. Days with no posts require no entries. Developers can run `npm run validate` for the content checks alone.
 
