@@ -10,9 +10,7 @@ export const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
 export const url = (week: string) => "/week/" + week + "/";
 
 export async function archive() {
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "America/Denver",
-  }).format(new Date());
+  const today = iso(new Date());
   const posts = (
     await getCollection("posts", ({ data }) => iso(data.date) <= today)
   ).sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));

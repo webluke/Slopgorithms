@@ -133,12 +133,9 @@ const range =
   </nav>
 </Base>
 <script>
-  const now = new Date();
-  const localDate = new Date(+now - now.getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 10);
+  const utcDate = new Date().toISOString().slice(0, 10);
   document
-    .getElementById(localDate)
+    .getElementById(utcDate)
     ?.querySelector("small")
     ?.removeAttribute("hidden");
 </script>

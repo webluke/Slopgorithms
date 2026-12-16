@@ -4,11 +4,11 @@ Generate the next day’s Slopgorithms posts and push the completed batch to Git
 
 ## Nightly schedule and target date
 
-- Run at **04:30 UTC daily** (UTC cron `30 4 * * *`). In `America/Denver` this is 9:30 PM MST or 10:30 PM MDT on the preceding evening. For exactly 10 PM year-round, use `0 22 * * *` with the scheduler timezone set to `America/Denver` instead. Choose one schedule.
+- Run at **04:30 UTC daily** (UTC cron `30 4 * * *`). This is 9:30 PM Mountain / 11:30 PM Eastern in winter and 10:30 PM Mountain / 12:30 AM Eastern in summer. For exactly midnight Eastern year-round, use `0 0 * * *` with the scheduler timezone set to `America/New_York` instead. Choose one schedule.
 - Use the **UTC calendar date of the scheduled run** as the target date. At this hour UTC is already on the next Mountain calendar day. Do not add another day. Capture the date once and keep it for the entire batch and any retries.
 - For example, the Tuesday, December 15, 2026 evening run in Denver is Wednesday, December 16 at 04:30 UTC. Generate Wednesday’s batch for `2026-12-16`.
 - Use that target date for duplicate checks, weekday references, all five frontmatter dates, the image filename and path, coverage rows and commit message. Replace YYYY-MM-DD with the target date and SLUG with the actual slug.
-- The site filters posts by Denver date at build time. An evening push prepares the next day’s files. A separate build after midnight Mountain time is needed to publish them. Leave deployment to the hosting workflow.
+- The site uses the UTC date at build time. Push the complete batch as soon as it is ready. The hosting workflow includes it in that deployment without waiting for Mountain midnight.
 
 ## 1. Check what’s already here
 

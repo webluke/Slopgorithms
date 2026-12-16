@@ -67,6 +67,6 @@ Section 3 is generated before the heading starting with `4.`. Include C# in ever
 
 Each post automatically lists every post with the same date, featured first. No manual links are needed.
 
-Publication dates use America/Denver at build time. Rebuild on publication day for scheduled files to appear. The homepage shows the latest published Monday–Sunday week, newest day first. Older populated weeks use `/week/YYYY-MM-DD/` with the Monday date. The week controls skip empty weeks. The Today badge uses the reader's local calendar. RSS is at `/rss.xml`.
+The build includes posts dated on or before the current UTC date. The bot's 04:30 UTC batch goes live when its deployment completes, around midnight Eastern. Posts committed ahead of their UTC date need a build on or after that date. The homepage shows the latest published Monday–Sunday week, newest day first. Older populated weeks use `/week/YYYY-MM-DD/` with the Monday date. The week controls skip empty weeks. The Today badge uses the UTC date when the page loads. RSS is at `/rss.xml`.
 
 The original pixel illustration is checked in. To regenerate it, run `python scripts/landscape.py` with Pillow installed. Python is optional for site development and deployment.
