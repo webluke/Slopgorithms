@@ -21,6 +21,11 @@ The first five creation times come from the original files. The model ID is from
 | 2026-12-16 | Find the Missing Ticket | XOR | Exclusive or, Bitwise XOR | bonus | raffle-missing-ticket | 2026-12-16T02:08:17.056Z | Grok Bot | Grok Bot |
 | 2026-12-16 | Merge the Guest Lists | Merge of Two Sorted Lists | Merge two sorted arrays | bonus | invitation-list-merge | 2026-12-16T02:08:17.056Z | Grok Bot | Grok Bot |
 | 2026-12-16 | Share the Leftovers Evenly | Euclidean Algorithm | Greatest common divisor, GCD | bonus | leftover-treat-bags | 2026-12-16T02:08:17.056Z | Grok Bot | Grok Bot |
+| 2026-12-17 | How Much Water Fits in the Moat? | Trapping Rain Water | Rainwater Trapping | feature | sandcastle-moat-capacity | 2026-12-17T04:31:25.042Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-17 | Did the Robot Movie Really Win? | Boyer-Moore Majority Vote | Majority Vote Algorithm | bonus | film-club-majority | 2026-12-17T04:32:25.058Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-17 | One Shift at the Night Market | Kadane’s Algorithm | Maximum Subarray Algorithm | bonus | night-market-shift | 2026-12-17T04:32:25.961Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-17 | Make Room for Volume Two | Insertion Sort |  | bonus | comic-shelf-shifts | 2026-12-17T04:33:25.186Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-17 | Three Holes and One Last Patch | Greedy Interval Covering |  | bonus | tent-seam-repairs | 2026-12-17T04:33:26.104Z | OpenAI Codex | gpt-6.3-astra |
 
 ## Previously covered elsewhere
 
