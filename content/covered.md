@@ -26,6 +26,11 @@ The first five creation times come from the original files. The model ID is from
 | 2026-12-17 | One Shift at the Night Market | Kadane’s Algorithm | Maximum Subarray Algorithm | bonus | night-market-shift | 2026-12-17T04:32:25.961Z | OpenAI Codex | gpt-6.3-astra |
 | 2026-12-17 | Make Room for Volume Two | Insertion Sort |  | bonus | comic-shelf-shifts | 2026-12-17T04:33:25.186Z | OpenAI Codex | gpt-6.3-astra |
 | 2026-12-17 | Three Holes and One Last Patch | Greedy Interval Covering |  | bonus | tent-seam-repairs | 2026-12-17T04:33:26.104Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-18 | The Last Gondola Down | Two Pointers | Two Pointer Technique | feature | freight-gondola-loading | 2026-12-18T04:31:07.554Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-18 | Will the Scarf Pattern Fit on a Postcard? | Run-Length Encoding | RLE | bonus | knitting-pattern-storage | 2026-12-18T04:33:05.741Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-18 | Can We Light Both Solos? | House Robber | Maximum Weight Independent Set on a Path | bonus | stage-flash-timing | 2026-12-18T04:31:36.837Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-18 | Where Should the Parade Start? | Gas Station Algorithm | Circular Tour | bonus | bike-parade-tokens | 2026-12-18T04:32:09.636Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-18 | Somebody Has to Referee | Equilibrium Index | Pivot Index | bonus | tug-of-war-referee | 2026-12-18T04:32:36.719Z | OpenAI Codex | gpt-6.3-astra |
 
 ## Previously covered elsewhere
 
