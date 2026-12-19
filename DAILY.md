@@ -33,20 +33,23 @@ Write all five posts to the same standard first, without deciding which one will
 
 Create the target folder and save each post as `src/content/posts/YYYY-MM-DD/SLUG.md`. The folder name must exactly match the UTC frontmatter date. Use a lowercase hyphenated slug without a date prefix. Slugs must be unique within the day and may repeat across dates. Title and scenario rules still apply. The site generates `/posts/YYYY-MM-DD/` automatically. Do not add an archive file.
 
-Keep the tone fun and lighthearted. Write like a developer explaining something interesting to a friend over coffee. Use everyday language and occasional dry humor. Skip textbook introductions, forced nerd jokes, jargon and corporate language. Get readers curious about the problem before naming the technique.
+Keep the tone warm, readable and lighthearted. Write like a developer explaining something interesting to a friend over coffee. Use everyday language and occasional dry humor, but put plain, clear explanation ahead of quirky scene-setting. Skip textbook introductions, forced nerd jokes, jargon and corporate language. Get readers curious about the problem before naming the technique.
 
 - Open with a specific situation, a decision and a reason the outcome matters. Let the title describe the problem. Put the standard algorithm name in its own field. Read all five titles together and vary their openings and rhythm. Avoid repeating formulas like “Find the…” across the batch.
-- In every post, give a concrete input, walk through the steps and show the exact expected output. Explain each step in plain words before using technical terms. Show what happens in at least one tricky case. Explain costs in terms of how much work or memory grows as the input gets bigger. Do not use Big-O notation, formulas or math symbols in the prose. Describe cost in everyday terms, such as “doubling the floors barely changes the work.”
-- Aim for 500–700 words per post, for the feature and each bonus alike, excluding code and frontmatter. Write the same three Markdown sections for every post. End with a practical change the reader could try. Give every post, feature and bonus alike, the full tricky-case walkthrough.
+- In every post, give a concrete input, walk through the steps and show the exact expected output. Explain each step in plain words before using technical terms. Show what happens in at least one tricky case. In worked examples and round-by-round traces, write numbers as digits, such as 5, 11 and 21, not spelled-out words, and show list inputs in brackets, such as [2, 3, 0, 0, 1]. Explain costs in terms of how much work or memory grows as the input gets bigger. Only in the cost explanation, do not use Big-O notation, formulas or math symbols. Describe cost in everyday terms, such as “doubling the floors barely changes the work.”
+- Aim for roughly 350–550 words per post, or as long as the explanation needs, up to about 600 words, for the feature and each bonus alike, excluding code and frontmatter. Do not pad simple algorithms with extra props or detours. Write the same three Markdown sections for every post. End with a practical change the reader could try. Give every post, feature and bonus alike, the full tricky-case walkthrough.
 - Write a short description that makes sense on a card or in an RSS reader. Avoid repeating the title.
 - C# is required. Aim for all ten languages on every post. The other nine are encouraged but optional. Omit any implementation you cannot write correctly. Supported keys in display order are `csharp`, `cpp`, `java`, `kotlin`, `typescript`, `python`, `swift`, `go`, `vb`, `rust`. Use `vb` for Visual Basic .NET. Omit unavailable keys. Keep inputs, outputs and edge cases consistent. Test the worked example and a boundary case for each implementation where tools are available.
 - Use YAML literal blocks for code, indented with spaces. Replace all sample values below. Keep the three Markdown headings exactly as shown, including the straight apostrophe in `it's`. Each published lesson has four sections because Astro inserts **3. The code** from frontmatter and adds the full day’s links automatically.
 
 ### Voice and structure
 
-- Anchor each algorithm in one physical, everyday analogy the reader already knows, such as ripples spreading in a pond for a shortest-path search or shuffling a deck of cards by hand for a shuffle. Introduce the analogy in section 2 before the steps.
-- In section 2, state the rule as a short numbered list of 4–6 plain steps. Then trace the concrete input through those steps round by round, and end with the exact output.
-- Include a “notice this” moment in the walkthrough. Point out where the worked example does something surprising or counterintuitive, such as a route skipping the obvious 4-minute road because going 2 + 1 via Main St is faster. Use this moment as the tricky case, or place it right next to it.
+- Keep one story per post. Let the opening scenario carry the explanation. If you use an analogy, take it from that same scenario, such as ripples spreading in a pond when the story is about a pond. If the scenario already makes the idea clear, skip a separate analogy. Do not stack an unrelated second analogy on top of the opening scene, and do not switch vocabularies mid-trace.
+- In section 2, first state in one plain sentence what the algorithm keeps track of and why it works, naming each key quantity in plain words.
+- Then state the rule as a short numbered list of 4–6 plain steps. Trace the concrete input through those steps round by round, and end with the exact output.
+- Use the same plain name for each key quantity throughout the steps and the trace. Do not rotate props, such as calling the same value fingers, then strips, then marks, then tags.
+- A “notice this” moment is optional. When the worked example has a key insight, point it out, such as a route skipping the obvious 4-minute road because going 2 + 1 via Main St is faster. It can be the tricky case or sit next to it. Do not force a surprise.
+- Check clarity before finishing. A reader should be able to redo the trace on paper. If a sentence requires decoding a story or metaphor to see what value changed, rewrite it plainly.
 - Write section 4 as three or four bullets, each opening with a short bold lead-in:
   - **Where you've seen it:** where the reader has already met this algorithm in real life.
   - **Common mistake:** the classic mistake people make with it.
@@ -55,7 +58,7 @@ Keep the tone fun and lighthearted. Write like a developer explaining something 
 - Keep the prose language-neutral, since a post can have up to ten language implementations. Do not name language- or library-specific APIs in the article text, such as `Random.Shared.Shuffle` or `PriorityQueue`. Put those tips in code comments instead.
 - Do not add sign-offs or filler flourishes. No closing jokes, “happy coding,” bedtime lines, or hype words like “gold,” “magic” or “game-changer.”
 
-Voice examples, for tone only. Do not copy their wording or scenario.
+Voice examples, for tone only. Do not copy their wording or scenario. The target example shows a warm, concrete opening. It is not a request for extra props or a second story.
 
 Target tone:
 
@@ -69,7 +72,7 @@ Avoid these:
 
 ### Pick the feature
 
-- Once all five posts are written, reread them together and choose the coolest one as the feature. Prefer the post with the strongest hook and the most relatable situation, the most surprising “notice this” moment, a scene that will make a striking pixel-art illustration, and broad appeal for an X post.
+- Once all five posts are written, reread them together and choose the coolest one as the feature. Prefer the post with the strongest hook and the most relatable situation, the clearest explanation of the key insight, a scene that will make a striking pixel-art illustration, and broad appeal for an X post.
 - Give the chosen post the feature frontmatter: `featured: true`, plus `image` and `dailyTitle`. Give the other four the bonus frontmatter: `featured: false`, no `image` or `dailyTitle`, and one `icon` emoji. See the templates below.
 - After choosing the feature, pick a short, playful daily title that fits the day’s stories, including the feature.
 - If a partial batch already has a featured post, keep it. Write any missing posts to the same standard and do not pick a new feature.
