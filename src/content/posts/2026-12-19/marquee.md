@@ -112,39 +112,38 @@ code:
 
 ## 1. The real-world problem
 
-The old theater has a motorized curtain with a very particular opening for puppet shows. Too narrow and the king gets clipped on his entrance. Too wide and the audience gets a lovely view of a folding chair and the person operating the horse.
+The curtain knob on the theater’s backstage marquee came off during cleanup. The spare controller takes a setting from 0 to 31, and you need last night’s opening width for the puppet show. A little too wide and the audience gets to see who’s operating the horse.
 
-The knob that selected the opening came off in your hand during cleanup. Fortunately the lighting desk has a spare controller that takes a setting from zero through thirty-one. Unfortunately the only record of last night’s perfect opening is a photo of five little lamps on the marquee panel backstage.
+Luckily, you took a photo of the 5 lamps beside the knob. Reading from left to right, they show `[1, 0, 1, 1, 0]`, where 1 means lit and 0 means dark.
 
-The manual says the lamps spell out a binary number, with the heaviest place on the left. Read a lit lamp as one and a dark lamp as zero. Last night’s photo shows `[1, 0, 1, 1, 0]`. Which setting goes on the cue sheet?
+The manual says the lamps display the setting in binary, with the largest place value on the left. How do you turn that row of lights into a number you can type into the spare controller?
 
 ## 2. How the algorithm works
 
-Picture a photocopier with a tray beside it. Feed in everything on the tray and put both the originals and their copies back. Then, if the next lamp is lit, toss in one fresh sheet. Each pass doubles the influence of every sheet that arrived earlier.
+Keep a running total for the lamps you’ve read because each new binary digit doubles the value of the earlier digits and adds its own value.
 
-This is Horner’s Method applied to binary digits. You can read straight across the photo without labeling the lamps with their individual values.
+1. Start the running total at 0.
+2. Read the next lamp from the left.
+3. Double the running total, even if the lamp is dark.
+4. Add 1 if the lamp is lit.
+5. After the last lamp, use the running total as the curtain setting.
 
-1. Start with an empty tray.
-2. Look at the next lamp from the left.
-3. Double the number of sheets on the tray.
-4. Add one sheet if the lamp is lit.
-5. Repeat through the last lamp and read off the count.
+Here’s how the running total changes as you read the photo.
 
-The first lamp is lit. Copying an empty tray is a pleasantly cheap operation. Add a sheet and you have one.
+- Lamp 1 is lit. Double 0 to get 0, then add 1. The running total is 1.
+- Lamp 2 is dark. Double 1 to get 2.
+- Lamp 3 is lit. Double 2 to get 4, then add 1 to get 5.
+- Lamp 4 is lit. Double 5 to get 10, then add 1 to get 11.
+- Lamp 5 is dark. Double 11 to get 22.
 
-The second lamp is dark. Copy the single sheet anyway. You have two. At the third lamp, two becomes four and the light earns you one more. There are five sheets in the tray.
+That last dark lamp is easy to skip. If you stopped at 11, you’d have read only `[1, 0, 1, 1]`. Including the final 0 moves every earlier digit into a place worth twice as much.
 
-The fourth lamp is also lit. Make the five into ten and add a sheet to get eleven. Now look at the last lamp. It’s dark, the royal entrance is coming up and eleven looks like a perfectly respectable answer.
+A dark lamp at the beginning works differently. Try `[0, 1, 0, 1, 1]`. The running total goes through `[0, 1, 2, 5, 11]`. Doubling 0 at the start leaves it at 0.
 
-That dark lamp is doing half the work of the final pass. You still have to copy all eleven sheets. Skip it and you’ve decoded a shorter message. The king will have a very short evening.
-
-A dark lamp at the other end behaves differently. Put an extra zero before the first one and the tray stays empty for one more pass. Every lit lamp still has the same number of copying rounds ahead of it, so the answer stays put.
-
-For the five lamps in the photo, the exact output is `22`.
+For the original photo, the exact output is `22`.
 
 ## 4. Why it's useful & real-world tweaks
 
-- **Where you've seen it:** When a calculator reads decimal digits, it can grow the running value tenfold before adding each digit. The amount of work grows one round per digit and you keep one running number.
-- **Common mistake:** Reading from the wrong end gives every lamp a different job except the middle one. Check which end of the panel the manual calls first.
-- **Real-world tweaks:** Five lamps fit comfortably in a small counter. For a much longer panel, check how large the result can get before doubling it again.
-- **Try this:** Light the rightmost lamp and run the photo through again. You should get twenty-three. Mark both settings on the cue sheet before anyone touches the knob.
+- **Where you've seen it:** A controller can read a row of on-off switches the same way. Each extra switch takes one more round, and you only keep the running total.
+- **Common mistake:** Check which end of the panel carries the largest place value. Reading the photo backward would give you 13.
+- **Try this:** Switch the last lamp on and leave the other 4 as they were. Work through the final round again and check that the setting increases to 23.

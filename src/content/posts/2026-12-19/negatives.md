@@ -190,39 +190,43 @@ code:
 
 ## 1. The real-world problem
 
-You’ve borrowed the photography club’s darkroom for an hour on Saturday. The door has a bolt on the inside, a large red light outside and, judging by last weekend, a powerful attraction for people looking for the mop.
+You need 4 uninterrupted minutes in the photography club’s darkroom to load a reel of film. Last Saturday the door stayed shut for 6 of the 8 minutes you’d like to book again. Did you ever get 4 in a row?
 
-You need four uninterrupted minutes with the door shut to load a reel. Before booking the same hour next week, you pull up the sensor log. There were six good minutes in the little stretch you’re looking at. Could you have used them?
+The door sensor recorded `[1, 1, 0, 1, 1, 1, 0, 1]`. A 1 means the door stayed shut for the entire minute. A 0 means someone opened it, even if they took a quick look and left.
 
-The logger writes a one if the door stayed shut for the entire minute. Any opening earns that minute a zero, even if the visitor immediately remembers where the mop lives. For this exercise the door is the only source of stray light.
-
-The eight readings are `[1, 1, 0, 1, 1, 1, 0, 1]`. You want the length of the longest solid stretch, in whole minutes.
+You want the longest stretch of complete minutes with the door shut. That tells you whether the same slot is worth trying again.
 
 ## 2. How the algorithm works
 
-Think of joining strips of photographic paper with tape. Every good minute adds an inch to the strip in your hand. When the door opens, snip the paper and start a fresh strip. Keep a pencil mark on the table showing the longest piece you’ve made so far.
+Track the current stretch and the longest stretch so far so that when the door opens you can reset the current stretch without losing the longest stretch.
 
-That little measuring station is enough to solve Maximum Consecutive Ones.
+1. Start the current stretch and the longest stretch at 0 minutes.
+2. Read the next minute in the log.
+3. For a 1, add 1 minute to the current stretch. For a 0, reset the current stretch to 0.
+4. If the current stretch beats the longest stretch, update the longest stretch.
+5. Repeat to the end and report the longest stretch.
 
-1. Start with an empty strip and a record of zero.
-2. Read the next minute in time order.
-3. Add one to the strip for a closed minute, or drop the strip for an opening.
-4. Move the record mark whenever the current strip beats it.
-5. After the last reading, report the record.
+Here’s what you’d write down after each reading.
 
-Minute one gives you an inch. Minute two takes the strip to two inches and the record moves with it. At minute three the scissors come out. Your hand is empty again, but the pencil mark stays at two.
+| Minute | Reading | Current stretch | Longest stretch |
+| --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 |
+| 2 | 1 | 2 | 2 |
+| 3 | 0 | 0 | 2 |
+| 4 | 1 | 1 | 2 |
+| 5 | 1 | 2 | 2 |
+| 6 | 1 | 3 | 3 |
+| 7 | 0 | 0 | 3 |
+| 8 | 1 | 1 | 3 |
 
-Minutes four and five build another two. A tie leaves the mark alone. Minute six gives you three, the first improvement since the second reading. Minute seven cuts the paper. The last minute starts a lonely little strip of one.
+Minutes 4 through 6 gave you the longest stretch. You needed the door to stay shut through minute 7 to finish loading the reel.
 
-Notice how little the last strip tells you. Looking at your hand now would suggest you barely had time to take the lid off the tank. Looking at the mark tells you exactly how much time you had.
+Suppose the visitor had waited outside. The log would read `[1, 1, 0, 1, 1, 1, 1, 1]`. At minute 7 the current stretch reaches 4, then at minute 8 it reaches 5. Both times you update the longest stretch immediately. If you waited for the next opening to do that, you’d miss the best stretch because the log ends first.
 
-Suppose the last five readings were all ones instead. After the cut at minute three, the new strip would grow through one, two, three, four and five. There’s no closing zero to remind you to measure it. Updating the mark as you go catches the full five.
-
-For the recorded hour’s eight-minute sample, the exact output is `3`. Keep looking for another slot.
+For Saturday’s actual log, the exact output is `3`.
 
 ## 4. Why it's useful & real-world tweaks
 
-- **Where you've seen it:** A habit calendar can keep your longest practice streak this way. Each extra day takes one quick check. Two counters do the job even after years of lessons.
-- **Common mistake:** Skipping missing readings quietly glues separate strips together. Treat a gap as a cut if you need a guaranteed stretch.
-- **Real-world tweaks:** Note the minute when a new record ends. Counting back by the length of the strip gives the club a useful time to put on the booking sheet.
-- **Try this:** Change minute seven to a one. Trace the strip from minute four to the end and check whether you can finally load that reel.
+- **Where you've seen it:** A booking report can scan a whole day of readings this way. Twice as many minutes take twice as many checks. The same two counts are enough.
+- **Common mistake:** Skipping a missing reading can join stretches across a possible opening. Reset the current stretch if you need a guaranteed run.
+- **Try this:** Save the minute whenever the longest stretch increases. You can then tell the club exactly when that stretch ended.

@@ -209,39 +209,42 @@ code:
 
 ## 1. The real-world problem
 
-Your village in a farming game has just acquired a cellar. It holds exactly one crate of turnips. The previous tenant used it for a single decorative mushroom, so this feels like progress.
+Tuesday’s turnip price was the highest of the week. Your brother says that settles when you should have sold. Before you replay the week in your farming game, you’d like to check what you’d actually have earned.
 
-You’re replaying a week with the market prices written down. You can buy one crate, store it overnight and sell it on any later day. After that the merchant goes on vacation. You can also leave the cellar empty if the whole business looks like a waste of time.
+The prices from Monday through Saturday were `[7, 9, 2, 5, 1, 4]` coins per crate. You can buy 1 crate and sell it on a later day. You can also skip the trade and keep your coins.
 
-From Monday through Saturday the prices in coins were `[7, 9, 2, 5, 1, 4]`. Your brother insists Tuesday was the day to sell because the merchant was offering nine coins. You suspect you can do better. What’s the most you could have cleared in one trade?
+What’s the best profit you can make? Tuesday’s offer of 9 sounds good until you remember what the crate cost on Monday.
 
 ## 2. How the algorithm works
 
-Carry a little price tag in your pocket. Every time you see a cheaper crate, cross out the old price and write down the new one. Beside the till, keep a separate scrap of paper with the best profit you could have made so far.
+Keep the lowest earlier price and the best profit so far because the lowest earlier price gives you the most you could earn by selling today.
 
-The pocket tag answers a very specific question. If you sell today, how cheaply could you have bought the crate beforehand? That’s the useful shortcut in Best Time to Buy and Sell Stock.
+1. Start with Monday’s price as the lowest earlier price and 0 as the best profit.
+2. Starting on Tuesday, subtract the lowest earlier price from today’s price.
+3. If the profit from selling today beats the best profit, update the best profit.
+4. If today’s price is lower, save it as the lowest earlier price for tomorrow.
+5. Repeat through Saturday and report the best profit.
 
-1. Put Monday’s price on the tag and write zero on the scrap.
-2. Visit each later day in order.
-3. Take the tag price out of today’s offer to see what you’d keep.
-4. Record the profit if it beats your best.
-5. Lower the tag if today offers a cheaper purchase for a future sale.
+Here’s how the week plays out. The lowest earlier price in each row is the one available **before** that day’s sale.
 
-Monday puts seven in your pocket. Tuesday offers nine, leaving two coins after the purchase. Your brother has a point.
+| Sale day | Price | Lowest earlier price | Profit if sold | Best profit |
+| --- | --- | --- | --- | --- |
+| Tuesday | 9 | 7 | 2 | 2 |
+| Wednesday | 2 | 7 | -5 | 2 |
+| Thursday | 5 | 2 | 3 | 3 |
+| Friday | 1 | 2 | -1 | 3 |
+| Saturday | 4 | 1 | 3 | 3 |
 
-Wednesday offers two. Selling a seven-coin crate now would hurt. Keep the record of two coins and change the tag to two. Those two identical numbers are doing completely different jobs.
+Wednesday’s price of 2 makes for a terrible sale and a great purchase. By Thursday you can sell for just 5 and still earn 3 coins, beating Tuesday’s profit of 2.
 
-Thursday offers five. With Wednesday’s cheap crate you’d pocket three, so the scrap gets an update. Friday brings the price down to one. Change the tag again. The three stays on the scrap.
+Friday’s price of 1 is even better for buying, but the only sale left is Saturday at 4. That earns another possible profit of 3. You can choose either trade. Adding them together would require buying twice.
 
-Here’s the catch with Friday’s bargain. On paper you can see a one and a nine and imagine walking away with eight coins. By the time you can buy for one, Tuesday’s generous offer is several days gone.
+If prices fell every day, say `[7, 5, 2]`, selling on day 2 would lose 2 coins. Buying at 5 and selling on day 3 would lose 3. The best profit stays at 0 because you can skip the trade.
 
-Saturday’s four leaves three after Friday’s purchase. That ties the Wednesday to Thursday trade. You can take either deal, but adding the two profits would require a second visit from a merchant who’s already packed his sandals.
-
-The exact output is `3`.
+For the original week, the exact output is `3`.
 
 ## 4. Why it's useful & real-world tweaks
 
-- **Where you've seen it:** A game’s weekly recap can show the best missed deal this way. One extra day means one extra comparison round. The tag and scrap stay the same size.
-- **Common mistake:** Forcing a purchase makes a falling market look worse than it is. With prices of seven, five and two, the scrap stays at zero throughout.
-- **Real-world tweaks:** Keep the purchase day on the tag. Copy it together with the sale day whenever the record improves, before a later bargain wipes the tag clean.
-- **Try this:** Give the merchant a one-coin selling fee. Deduct it when you check each offer and see whether Tuesday still loses.
+- **Where you've seen it:** A game’s market recap can check each new price as it arrives. A longer season adds one round per day, and you still only need to remember the lowest earlier price and the best profit.
+- **Common mistake:** Pairing Friday’s 1 with Tuesday’s 9 gives an impossible profit of 8. You’d have to sell before buying.
+- **Try this:** Record the purchase day alongside the lowest earlier price. When the best profit improves, save both trade dates so you can replay the deal.

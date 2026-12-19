@@ -170,39 +170,40 @@ code:
 
 ## 1. The real-world problem
 
-Your niece has painted a blue whale across the front of a postcard. The whale has eyelashes, a tiny hat and a speech bubble that occupies almost all the space normally reserved for postage.
+Your niece painted a whale across the front of a postcard for the classroom post office. There’s room for 2 stamps between the whale’s hat and the address. Can you fit exactly 6 cents of postage in that space?
 
-At the club’s pretend post office, a trip across the classroom costs six cents. You have sheets of one-cent, three-cent and four-cent stamps. There’s room for two stamps between the hat and the address. A third would mean explaining to the artist why her whale has lost an eye.
+The available stamp values are `[1, 3, 4]` cents, and you have plenty of each. Start with a 4-cent stamp and you’ll need 2 more stamps worth 1 cent each. That’s 3 stamps, and the whale is about to lose its hat.
 
-You reach for a four because it pays for most of the trip in one go. That leaves two cents. The drawer has plenty of ones, and suddenly you’re holding three stamps.
-
-Can you pay exactly six with fewer? Assume you can use as many stamps of each kind as you like. We only need the smallest count.
+You’d like to know the fewest stamps that can pay the exact amount.
 
 ## 2. How the algorithm works
 
-Set out seven little envelopes labeled zero through six. Inside each one you’ll slip a note saying how few stamps it takes to pay that amount. To fill a new envelope, imagine peeling the last stamp off a finished card. The postage left behind is a smaller problem with a note already waiting for you.
+Keep the minimum stamp count for each amount because choosing the last stamp leaves a smaller amount whose minimum count you already know.
 
-This version of Minimum Coin Change works just as well with sticky paper as it does with loose change.
+1. Record a minimum count of 0 stamps for 0 cents.
+2. Work up from 1 cent to the target, 1 cent at a time.
+3. Try each stamp that fits the current amount as the last stamp.
+4. Subtract its value, look up the minimum count for the remaining amount, and add 1 for the last stamp.
+5. Record the smallest count you found for the current amount.
 
-1. Put a note reading zero in the zero envelope.
-2. Work through the remaining amounts in order.
-3. Try each stamp that fits as the last stamp on the card.
-4. Look up the leftover amount and add one stamp to its count.
-5. Write the smallest count you found and move along.
+For 1 cent you need 1 stamp. For 2 cents you need 2 singles. At 3 cents you can use a single 3-cent stamp, so the minimum count drops to 1. At 4 cents it stays at 1.
 
-One cent takes a single one. Two cents takes a pair of ones. At three, you can add a one to the pair or use a three all by itself. Write one in the third envelope.
+For 5 cents, finishing with a 1 leaves 4 cents, which takes 1 stamp. That’s 2 stamps altogether. Finishing with a 3 leaves 2 singles, for 3 stamps altogether. Finishing with a 4 leaves 1 single, tying the minimum count of 2.
 
-Four also takes just one stamp. At five you can put a one beside a four, a three beside two ones, or a four beside a one. The cheapest count is two.
+Now compare the choices for 6 cents.
 
-Now open the sixth envelope. Finish with a one and you need the two stamps from envelope five plus the final one. Three stamps. Finish with a three and envelope three hands you a single stamp. That makes two. Finish with a four and envelope two hands you two singles. Back to three.
+| Last stamp | Cents remaining | Minimum count for remainder | Total stamps |
+| --- | --- | --- | --- |
+| 1 | 5 | 2 | 3 |
+| 3 | 3 | 1 | 2 |
+| 4 | 2 | 2 | 3 |
 
-Notice that the biggest stamp wins outright at four and makes a fine contribution at five. At six you want to leave the entire sheet of fours untouched. Two threes fit snugly above the whale.
+The smaller 3-cent stamp leaves exactly enough postage for another 3-cent stamp. That’s why it beats the 4-cent stamp here. Every possible combination ends with a stamp in the table, so those rows cover all the choices.
 
 The exact output is `2`.
 
 ## 4. Why it's useful & real-world tweaks
 
-- **Where you've seen it:** A change dispenser with unusual denominations faces the same choice. Doubling the target roughly doubles the notes you store and the work of checking three choices per note.
-- **Common mistake:** An empty envelope can mean an impossible amount if you run out of singles. Only the zero envelope gets a free pass. Skip any leftover amount you couldn’t make.
-- **Real-world tweaks:** Write the winning last stamp beside each count. Following those notes down to zero gives the clerk a shopping list for the drawer.
-- **Try this:** Price the return trip at eight cents. Add two envelopes and see how quickly the fours get back into circulation.
+- **Where you've seen it:** A postage kiosk can use this calculation to dispense stamps. With the same denominations, doubling the target roughly doubles the work and the number of counts stored.
+- **Common mistake:** The calculation assumes an unlimited supply. If the drawer holds only one 3-cent stamp, the winning pair is unavailable.
+- **Try this:** Extend the counts through 8 cents. Check whether a pair of 4-cent stamps earns its place on the return postcard.

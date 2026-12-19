@@ -190,37 +190,34 @@ code:
 
 ## 1. The real-world problem
 
-You’ve almost finished building a level for the little arcade cabinet at the laundromat. A frog has to cross five lily pads before the spin cycle ends. Your nephew takes the biggest hop the game offers, lands on a limp leaf and spends the rest of his turn staring at a dragonfly.
+Your nephew is testing a new level on the arcade cabinet at the laundromat. He makes the longest jump he can, lands on a lily pad that won’t let him jump again, and asks for his quarter back.
 
-He wants his quarter back. Before you start moving lily pads around, you’d like to know whether anyone can actually reach the last one.
+Before you change the level, can you tell whether there’s a way across?
 
-Each pad gives the frog a fresh allowance of forward hops. A two lets you move either one or two spaces in a single leap. You lose anything you don’t use when you land. A zero means the frog is staying for lunch.
+The 5 pads have jump limits of `[2, 3, 0, 0, 1]`. The frog starts on pad 0 and wins by landing on pad 4. A limit of 2 lets the frog jump forward either 1 or 2 pads. A limit of 0 means it’s stuck.
 
-The pads read `[2, 3, 0, 0, 1]` from left to right. The frog starts on the first one. Have the level checker return `1` for a playable crossing and `0` for a dead end.
+The level checker should return `1` if the frog can win and `0` otherwise.
 
 ## 2. How the algorithm works
 
-Lay a ruler along the pond and draw a pencil line under every pad you can visit. You’ll find you can draw the whole thing without lifting the pencil. All you need to remember is where the line ends. That’s the trick behind the Jump Game.
+Keep track of the farthest reachable pad because the option to take shorter jumps makes every pad up to that point reachable too.
 
-1. Number the pads from zero and put the pencil tip at pad zero.
-2. Read the pads in order, stopping if you get beyond the line.
-3. From each covered pad, count forward by its allowance.
-4. Extend the line if that landing would take you farther.
-5. Check whether the line covers the last pad.
+1. Start with pad 0 as the farthest reachable pad.
+2. Check each pad in order. If it’s beyond the farthest reachable pad, return `0`.
+3. Add the pad’s jump limit to its position to see how far a jump from there could go.
+4. If that jump can reach or pass the last pad, return `1`. The frog can shorten the jump to land exactly there.
+5. Otherwise, update the farthest reachable pad if the jump extends it, then check the next pad.
 
-At pad zero the allowance is two. Draw through pad two. The line includes pad one because you could always take the shorter leap.
+On pad 0, the limit is 2. The farthest reachable pad is now 2. That’s where your nephew landed.
 
-Here’s the odd bit. Your pencil is at two, but the next pad you read is one. You’re checking all the possible takeoffs along the line. Your nephew’s frog only got to try one of them.
+The next pad to check is **pad 1**. The frog could have landed there instead, and its limit is 3. From pad 1, a jump of 3 lands on pad 4, clearing both zeros.
 
-Pad one offers three spaces. Count them out, two, three, four. Extend the line to four. Both of the limp leaves are now safely under the pencil mark. Neither can extend it, and neither can erase it. The trip that works goes from zero to one to four.
+What if you lower the limit on pad 1 to get `[2, 1, 0, 0, 1]`? Pad 0 still gets you to pad 2. Pad 1 only gets you to pad 2 as well. Pad 2 has a limit of 0, so the farthest reachable pad stays at 2. Pad 3 is out of reach. This version returns `0`.
 
-Now change the three to a one. The opening leap still covers two. From one you can only reach two again. Two offers nothing, so when you come to three the pencil line has already run out. Even putting a magnificent nine on pad three would give you `0`. Nobody gets there to use it.
-
-With the original leaves, pad four is covered. The exact output is `1`.
+For the original level, the winning route is `[0, 1, 4]`. The exact output is `1`.
 
 ## 4. Why it's useful & real-world tweaks
 
-- **Where you've seen it:** A level editor can run this check every time you drag a springboard. Twice as many pads means at most twice as many inspections, and the pencil mark still takes one number.
-- **Common mistake:** Treating each allowance as a compulsory jump leaves holes in the line. If your game forces full jumps, keeping only the far end can wrongly approve a level.
-- **Real-world tweaks:** Save the takeoff that first covers each new pad. Following those notes backward gives you a hint button for the next customer with a quarter.
-- **Try this:** Set the final leaf to zero and play again. Landing there still wins. You can save the spring animation for a leaf where someone needs it.
+- **Where you've seen it:** A level editor can check a row of platforms this way. Each extra pad takes at most one more check, and the checker remembers just the current position and the farthest reachable pad.
+- **Common mistake:** If each pad forces a jump of exactly its limit, the frog might skip pad 1 entirely. The shortcut depends on being able to jump short.
+- **Try this:** Change the last limit to 0 and test again. The frog only needs to land on pad 4 to win.
