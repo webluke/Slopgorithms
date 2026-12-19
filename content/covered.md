@@ -31,6 +31,11 @@ The first five creation times come from the original files. The model ID is from
 | 2026-12-18 | Can We Light Both Solos? | House Robber | Maximum Weight Independent Set on a Path | bonus | stage-flash-timing | 2026-12-18T04:31:36.837Z | OpenAI Codex | gpt-6.3-astra |
 | 2026-12-18 | Where Should the Parade Start? | Gas Station Algorithm | Circular Tour | bonus | bike-parade-tokens | 2026-12-18T04:32:09.636Z | OpenAI Codex | gpt-6.3-astra |
 | 2026-12-18 | Somebody Has to Referee | Equilibrium Index | Pivot Index | bonus | tug-of-war-referee | 2026-12-18T04:32:36.719Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-19 | A Frog, Two Duds and a Very Long Hop | Jump Game | Jump Game I | feature | arcade-frog-crossing | 2026-12-19T04:30:58.272Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-19 | The Marquee Has Lost Its Knob | Horner’s Method | Horner’s Rule | bonus | curtain-lamp-decoding | 2026-12-19T04:31:32.423Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-19 | How Long Did the Darkroom Stay Dark? | Maximum Consecutive Ones | Max Consecutive Ones | bonus | darkroom-door-log | 2026-12-19T04:31:15.469Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-19 | Leave Room for the Address | Minimum Coin Change | Coin Change | bonus | postcard-stamp-count | 2026-12-19T04:32:08.911Z | OpenAI Codex | gpt-6.3-astra |
+| 2026-12-19 | The Trouble with Tuesday’s Turnips | Best Time to Buy and Sell Stock | Maximum Single Transaction Profit | bonus | turnip-market-trade | 2026-12-19T04:31:50.333Z | OpenAI Codex | gpt-6.3-astra |
 
 ## Previously covered elsewhere
 
