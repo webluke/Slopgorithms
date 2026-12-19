@@ -136,8 +136,8 @@ Write a short prompt based on the featured story. Replace the bracketed scene wi
 
 Read the target day’s `featured: true` article and inspect its illustration. Save one draft in `content/social/YYYY-MM-DD.md` using the target date. Create the folder as needed. Keep drafts outside the Astro post collection.
 
-- Write in the Slopgorithms voice. Open with a surprising detail, a relatable question or a tiny puzzle from the story. Give readers one useful insight and name the algorithm. Use the article’s actual numbers and facts.
-- Keep it conversational. Vary the opening across days. Skip generic announcements, language counts and hype. Use at most two relevant hashtags and an emoji only if it adds something.
+- Write in the Slopgorithms developer voice. Open with the concrete engineering problem being solved, such as why a naive approach breaks or which bottleneck or failure mode the technique fixes. Name the algorithm clearly and give readers one useful insight. Use the article’s actual numbers and facts.
+- Keep it punchy, practical and developer-friendly. Vary the opening across days. Skip generic announcements, language counts, story puzzles and hype. Use at most two relevant hashtags and an emoji only if it adds something.
 - Keep the complete post within X’s 280-character limit, including the link, line breaks and hashtags. Aim for fewer than 220 characters before the link. Use the featured article’s filename stem for SLUG in both the URL and `utm_content`.
 - Use the format below. Only the text under **Post** goes into the X composer. Copy the feature’s image path with `public` prepended. Describe the actual illustration in one short sentence for the attachment’s alt text.
 
